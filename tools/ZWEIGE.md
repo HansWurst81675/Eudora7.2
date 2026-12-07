@@ -259,8 +259,8 @@ verschweigt, nimmt ihm diese Entscheidung ab.
 | `20261120_change_logo` | 20.11.2026 | change logo |
 | `20261120_testlaeufe_nachtrag` | 20.11.2026 | testläufe nachfragen |
 | `20261120_testlaeufe_nachtrag` | 20.11.2026 | testläufe nachfragen |
-| `testlauf 20261207` | 20.11.2026 | testläufe vom 07.12.2026 |
-| `20261207_testrun` | 20.11.2026 | testläufe vom 07.12.2026 |
+| `testlauf 20261207` | 07.12.2026 | testläufe vom 07.12.2026 |
+| `20261207_testrun` | 07.12.2026 | testläufe vom 07.12.2026 |
 
 
 
