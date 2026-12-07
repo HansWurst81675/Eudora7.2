@@ -1679,6 +1679,8 @@ sich stuetzt. Angelegt und gefuellt von `tools/testlauf.ps1` - siehe dort, warum
 | 2026-11-07 16:12:03 | `C:\Temp\Eudora72-Pruefstand\E169` | Gregor 07.11.2026: pruefstand ist freigegeben (Paketbau 7.2.2.138 endgueltig) | Hauptfenster 1442982 - Eudora   [Eudora 7.2.2.138+dfa32f0c 2026-11-07 16:06 - E169]  Schliesszeit 1 s. |
 | 2026-11-07 16:14:07 | `C:\Temp\Eudora72-Pruefstand\E169B` | Gregor 07.11.2026: pruefstand ist freigegeben (Paketbau 7.2.2.138 endgueltig) | Hauptfenster 1574078 - Eudora  Schliesszeit 1 s. |
 | 2026-11-08 13:14:43 | c:\Users\CzempikG\GitLab\Eudora7.2\Eudora71\Bin\Release  | Gregor: 08.11.2026: eigenbau selbst getestet, ob die richtige versionsnummer drin steht |
+| 2026-11-09 07:21:31  | C:\Temp\Eudora72-7.2.2.138-test-mit-smime-dlls  | Gregor: 09.11.2026: mails abgerufen und verschickt |
+| 2026-11-09 07:52:07  | C:/Temp/Eudora72-7.2.2.132-release | Gregor: 09.11.2026: mails abgerufen und verschickt |
 | 2026-11-09 07:50:43 | C:\Temp\Eudora72-7.2.2.138-test-mit-smime-dlls\  | Gregor: 09.11.2026: mails abgerufen und verschickt |
 | 2026-11-20 08:09:57 | `C:\Temp\Eudora72-Pruefstand\E131L` | Anwender Gregor am 20.11.2026 per Pruefstand starten: 'j' | Hauptfenster 1508236 - Eudora   [Eudora 7.2.2.138+2b3bc7eb 2026-11-20 07:54 - E131L]  Schliesszeit 1 s. |
 | 2026-11-20 08:10:24 | `C:\Temp\Eudora72-Pruefstand\E118` | Anwender Gregor am 20.11.2026 per Pruefstand starten: 'j' - [E-118](../Intern/BEFUNDE.md#e-118) regression Lauf 1 | Hauptfenster 525964 - Eudora   [Eudora 7.2.2.138+2b3bc7eb 2026-11-20 07:54 - E118]  Schliesszeit 1 s. |
@@ -1751,3 +1753,4 @@ sich stuetzt. Angelegt und gefuellt von `tools/testlauf.ps1` - siehe dort, warum
 | 2026-11-20 11:06:02 | `C:\Temp\Eudora72-7.2.2.138-release` | Start vom 20.11.2026 (nur im Audit.log erfasst, kein 7.2.2.132-Start) | Von Hand nachgetragen; Verzeichnis-/Fassungskorrektur auf 7.2.2.138. |
 | 2026-11-20 11:28:34 | `C:\Temp\Eudora72-7.2.2.138-release` | Start vom 20.11.2026 (nur im Audit.log erfasst, kein 7.2.2.132-Start) | Von Hand nachgetragen; Verzeichnis-/Fassungskorrektur auf 7.2.2.138. |
 | 2026-11-20 13:39:43 | `C:\Temp\Eudora72-7.2.2.138-release` | Start vom 20.11.2026 (nur im Audit.log erfasst, kein 7.2.2.132-Start) | Von Hand nachgetragen; Verzeichnis-/Fassungskorrektur auf 7.2.2.138. |
+
