@@ -3,26 +3,26 @@
 | | |
 |---|---|
 | **Quellstand** | `7.2.2.138` (Paketnummer `7.2.2.138`) |
-| **Commit** | `2b3bc7eb` (Arbeitsbaum sauber) |
-| **Erstellt** | 2026-11-20 07:56 |
-| **Gesamturteil** | **VOLLSTAENDIG** |
+| **Commit** | `a3541591` (Arbeitsbaum sauber) |
+| **Erstellt** | 2026-12-07 13:58 |
+| **Gesamturteil** | **NICHT VOLLSTAENDIG** |
 
 **Dauer** — wer die Tests selbst faehrt, braucht etwa:
 
 | Teil | Dauer | gemessen |
 |---|---|---|
-| Unit-Tests bauen und fahren | 0 min 10 s | dieser Lauf |
-| Schranken mit Rueckfallprobe | 0 min 08 s | dieser Lauf |
+| Unit-Tests bauen und fahren | 0 min 25 s | dieser Lauf |
+| Schranken mit Rueckfallprobe | 0 min 23 s | dieser Lauf |
 | Pruefstand, 110 Faelle, 67 Eudora-Starts | 91 min 16 s | voller Lauf, Ende 2026-11-06 11:30:46 |
-| **zusammen** | **91 min 34 s** | |
+| **zusammen** | **92 min 04 s** | |
 
-Massstab fuer die Pruefstandsfaelle ist der Bau in `Eudora71\Bin\Release`: `Eudora 7.2.2.138+2b3bc7eb 2026-11-20 07:54`.
+Massstab fuer die Pruefstandsfaelle ist der Bau in `Eudora71\Bin\Release`: `Eudora 7.2.2.138+a3541591 2026-12-07 13:54`. Ein Fall auf einem anderen Bau heisst *ANDERER BAU*.
 
 | Art | Tests | gruen | rot | sonst |
 |---|---|---|---|---|
 | Unit-Tests (`EudoraTests.exe`) | 429 | 429 | 0 |  |
 | Schranken mit Rueckfallprobe | 19 | 19 | 0 | |
-| Pruefstand (Oberflaeche) | 114 | 0 | 0 |  (grün, keine „anderer Bau") |
+| Pruefstand (Oberflaeche) | 114 | 0 | 0 | 114 an anderem Bau, 0 nie gelaufen |
 
 Erzeugt von `tools/pruefbericht.pl`. Jeder Test steht unten einzeln, mit
 Zeitpunkt und Bau. Maschinenlesbar steht dasselbe in
@@ -51,7 +51,7 @@ Danach `perl tools/pruefbericht.pl` schreibt Bericht und Testbuch neu.
 
 ## 1. Unit-Tests
 
-Gelaufen am **2026-11-20 07:56** gegen den Quelltext von Commit `2b3bc7eb`.
+Gelaufen am **2026-12-07 13:58** gegen den Quelltext von Commit `a3541591`.
 
 <details><summary>Alle 429 Unit-Tests einzeln</summary>
 
@@ -495,7 +495,7 @@ Eine Schranke im `pre-commit` zaehlt nur als Regressionstest, wenn sie ihren
 Rueckfall abweist: die Behebung wird voruebergehend zurueckgenommen, die
 Schranke muss rot werden, danach wird die Datei byte-genau wiederhergestellt
 (`tools/schranken-gegenprobe.pl`, Liste in `tools/regression-schranken.txt`).
-Gelaufen am **2026-11-20 07:56** gegen Commit `2b3bc7eb`.
+Gelaufen am **2026-12-07 13:58** gegen Commit `a3541591`.
 
 | Befund | Schranke | Ergebnis | gemessen |
 |---|---|---|---|
