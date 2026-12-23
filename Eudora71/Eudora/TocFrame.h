@@ -36,6 +36,7 @@ class CSummary;
 /////////////////////////////////////////////////////////////////////////////
 // CTocFrame frame
 
+
 // Forward declarations
 class CTocDoc;
 class CTocListBox;
@@ -45,6 +46,10 @@ class CTocFrame : public CMDIChildTarget
 {
 	DWORD		m_dwStartPreviewTime;
 	int			m_nTocListHeight;
+
+	// BEFUND E-240: Zusammenfassung dieser TOC wird freigegeben
+	public:
+	void E240NotifySummaryDying(CSummary* pSum);
 
 	DECLARE_DYNCREATE(CTocFrame)
 protected:
