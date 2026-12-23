@@ -264,7 +264,6 @@ verschweigt, nimmt ihm diese Entscheidung ab.
 | `20261223_fix_crash` | 23.12.2026 | fix crash - i |
 
 
-
 ## Nicht abgestimmt gewesen — der Anlass für diese Datei
 
 Am 13.09.2026 habe ich **drei** Zweige selbst benannt, obwohl
