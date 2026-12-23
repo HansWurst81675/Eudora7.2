@@ -14,7 +14,7 @@ Eudora habe ich weder gebaut noch gestartet und kein Fenster geöffnet. Keinen P
 
 Dazu kommen drei geringe Funde: die Sanduhr flackert bei Mausbewegung (K3, Vermutung), die Quelltextprobe ist blind für eine Sanduhr, die nie eingeschaltet wird (K4, gemessen), und ein Kommentar ist überholt (K5).
 
-**Kennungen:** keine neue vergeben. E-249 und E-250 bleiben frei. Ich empfehle, K1 bis K5 bei [E-240](../Intern/BEFUNDE.md#e-240) fortzuschreiben.
+**Kennungen:** keine neue vergeben. [E-249](../Intern/BEFUNDE.md#e-249) und E-250 bleiben frei. Ich empfehle, K1 bis K5 bei [E-240](../Intern/BEFUNDE.md#e-240) fortzuschreiben.
 
 ## 1. E-240: Sanduhr und Abweisung gegen die Quelle
 
