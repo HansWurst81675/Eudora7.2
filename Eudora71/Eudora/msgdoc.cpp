@@ -206,7 +206,7 @@ bool CMessageDoc::GetFullMessage(CString & out_szMessage, BOOL in_bRaw /* = FALS
 #endif // IMAP4
 		
 
-	CString szMBFileName;	// E-240
+	CString szMBFileName;	// E-249
 
 	if ( ! m_QCMessage.IsInit() )
 	{
@@ -248,7 +248,7 @@ bool CMessageDoc::GetFullMessage(CString & out_szMessage, BOOL in_bRaw /* = FALS
 			else
 			{
 				// No open mailbox parameter so open it ourselves.
-				// E-240: keep a copy of the name, reject an empty one.
+				// E-249: keep a copy of the name, reject an empty one.
 				szMBFileName = m_Sum->m_TheToc->GetMBFileName();
 				if (szMBFileName.IsEmpty())
 					break;

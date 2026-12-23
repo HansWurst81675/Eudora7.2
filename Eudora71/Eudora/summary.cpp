@@ -561,7 +561,7 @@ CSummary::~CSummary()
 	// freigegebenem Speicher).
 	CMessageFrame::E176ZusammenfassungStirbt(this);
 
-	// BEFUND E-240 (Crash 22.12.2026, AV in strlen via JJFile::Open):
+	// BEFUND E-249 (Crash 22.12.2026, AV in strlen via JJFile::Open):
 	// IMAP-Loeschen/Verschieben gibt diese Summary, der Preview-Cache
 	// des offenen TOC-Fensters hielt den Pointer weiter. Die lokale
 	// Liste zeigt die Mail noch (DoPostProcessing resynct nur bei
@@ -579,7 +579,7 @@ CSummary::~CSummary()
 			CWnd* pWnd = CWnd::FromHandle(hChild);
 			CTocFrame* pTocFrame = pWnd ? DYNAMIC_DOWNCAST(CTocFrame, pWnd) : NULL;
 			if (pTocFrame)
-				pTocFrame->E240NotifySummaryDying(this);
+				pTocFrame->E249NotifySummaryDying(this);
 			hChild = ::GetWindow(hChild, GW_HWNDNEXT);
 		}
 	}

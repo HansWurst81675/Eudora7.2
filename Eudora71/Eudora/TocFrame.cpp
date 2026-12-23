@@ -3264,16 +3264,16 @@ CTocDoc* CTocFrame::GetTocDoc()
 	return pTocDoc;
 }
 
-// BEFUND E-240: laeuft aus ~CSummary(). Der TOC-Vergleich passiert
+// BEFUND E-249: laeuft aus ~CSummary(). Der TOC-Vergleich passiert
 // hier drin, damit summary.cpp keinen Zugriff auf private Member braucht.
-void CTocFrame::E240NotifySummaryDying(CSummary* pSum)
+void CTocFrame::E249NotifySummaryDying(CSummary* pSum)
 {
 	if (!pSum || (pSum->m_TheToc != GetTocDoc()))
 		return;
 
 	char szM[160];
 	_snprintf(szM, sizeof(szM),
-		"E-240: Summary %p stirbt, TOC %p: Preview-Cache invalidiert",
+		"E-249: Summary %p stirbt, TOC %p: Preview-Cache invalidiert",
 		(void*)pSum, (void*)GetTocDoc());
 	szM[sizeof(szM) - 1] = 0;
 	PutDebugLog(DEBUG_MASK_MISC, szM);
@@ -3502,7 +3502,7 @@ bool CTocFrame::CheckPreviewSelection()
 	SummaryArrayT		currentPreviewSummaryArray;
 	GetSelectedSummaries(currentPreviewSummaryArray);
 
-	// BEFUND E-240 (Crash 22.12.2026, AV in strlen via JJFile::Open):
+	// BEFUND E-249 (Crash 22.12.2026, AV in strlen via JJFile::Open):
 	   // Der Cache lief ueber CSummary-Objekte, die der IMAP-Loescher
 	   // (E-83) in der Zwischenzeit freigab. Der Heap reblockt die
 	   // Adresse, der Pointer ist nicht NULL, und der Vergleich
@@ -3518,7 +3518,7 @@ bool CTocFrame::CheckPreviewSelection()
 			{
 				char szM[160];
 				_snprintf(szM, sizeof(szM),
-					"E-240: Preview-Summary %p nicht von diesem TOC (%p), verworfen",
+					"E-249: Preview-Summary %p nicht von diesem TOC (%p), verworfen",
 					(void*)currentPreviewSummaryArray[i], (void*)pTocDoc);
 				szM[sizeof(szM) - 1] = 0;
 				PutDebugLog(DEBUG_MASK_MISC, szM);
@@ -3626,7 +3626,7 @@ void CTocFrame::OnTimer(UINT nIDEvent)
 		{
 			int nNumSummaries = m_previewSummaryArray.GetSize();
 
-			// BEFUND E-240 (Crash 22.12.2026, AV in strlen via JJFile::Open):
+			// BEFUND E-249 (Crash 22.12.2026, AV in strlen via JJFile::Open):
 			// Dieser Timer liest m_previewSummaryArray direkt, ausserhalb
 			// von CheckPreviewSelection. Die Summary kann zwischen Cache-
 			// Fuellung und diesem Tick vom IMAP-Loescher/Transfer (E-83)
@@ -3643,7 +3643,7 @@ void CTocFrame::OnTimer(UINT nIDEvent)
 				{
 					char szM[160];
 					_snprintf(szM, sizeof(szM),
-						"E-240: AutoRead: Summary %p nicht von diesem TOC (%p), uebersprungen",
+						"E-249: AutoRead: Summary %p nicht von diesem TOC (%p), uebersprungen",
 						(void*)pSumAutoRead, (void*)pTocDoc);
 					szM[sizeof(szM) - 1] = 0;
 					PutDebugLog(DEBUG_MASK_MISC, szM);

@@ -138,7 +138,7 @@ public:
 
 // Operations
 public:
-	// BEFUND E-240: fuer den Lebendcheck in CTridentView::WriteTempFile
+	// BEFUND E-249: fuer den Lebendcheck in CTridentView::WriteTempFile
 	// vor GetFullMessage.
 	CSummary* GetSummary() const { return m_Sum; }
 	virtual BOOL OnNewDocument();

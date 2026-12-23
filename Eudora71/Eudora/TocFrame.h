@@ -47,9 +47,9 @@ class CTocFrame : public CMDIChildTarget
 	DWORD		m_dwStartPreviewTime;
 	int			m_nTocListHeight;
 
-	// BEFUND E-240: Zusammenfassung dieser TOC wird freigegeben
+	// BEFUND E-249: Zusammenfassung dieser TOC wird freigegeben
 	public:
-	void E240NotifySummaryDying(CSummary* pSum);
+	void E249NotifySummaryDying(CSummary* pSum);
 
 	DECLARE_DYNCREATE(CTocFrame)
 protected:
