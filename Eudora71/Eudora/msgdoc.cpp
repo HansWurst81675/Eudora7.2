@@ -206,6 +206,8 @@ bool CMessageDoc::GetFullMessage(CString & out_szMessage, BOOL in_bRaw /* = FALS
 #endif // IMAP4
 		
 
+	CString szMBFileName;	// E-240
+
 	if ( ! m_QCMessage.IsInit() )
 	{
 		char *		Message = NULL;
@@ -245,8 +247,12 @@ bool CMessageDoc::GetFullMessage(CString & out_szMessage, BOOL in_bRaw /* = FALS
 			}
 			else
 			{
-				// No open mailbox parameter so open it ourselves
-				if (FAILED(mailbox.Open(m_Sum->m_TheToc->GetMBFileName(), O_RDONLY)))
+				// No open mailbox parameter so open it ourselves.
+				// E-240: keep a copy of the name, reject an empty one.
+				szMBFileName = m_Sum->m_TheToc->GetMBFileName();
+				if (szMBFileName.IsEmpty())
+					break;
+				if (FAILED(mailbox.Open(szMBFileName, O_RDONLY)))
 					break;
 			}
 		
@@ -365,7 +371,8 @@ bool CMessageDoc::GetFullMessage(CString & out_szMessage, BOOL in_bRaw /* = FALS
 	}
 	else
 	{
-		ErrorDialog(IDS_ERR_MSG_READING, m_Sum->m_TheToc->GetMBFileName());
+		ErrorDialog(IDS_ERR_MSG_READING,
+			szMBFileName.IsEmpty() ? _T("?") : (LPCTSTR)szMBFileName);
 		
 		return false;
 	}

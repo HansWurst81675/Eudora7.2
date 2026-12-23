@@ -560,6 +560,33 @@ CSummary::~CSummary()
 	// diese Zusammenfassung (sonst liest CMessageFrame::OnDestroy aus
 	// freigegebenem Speicher).
 	CMessageFrame::E176ZusammenfassungStirbt(this);
+	// BEFUND E-240 (Crash 22.12.2026, AV in strlen via JJFile::Open):
+	// IMAP-Loeschen/Verschieben gibt diese Summary, der Preview-Cache
+	// des offenen TOC-Fensters hielt den Pointer weiter. Die lokale
+	// Liste zeigt die Mail noch (DoPostProcessing resynct nur bei
+	// AutoExpunge), der Preview-Timer laedt sie ueber den toten
+	// Pointer. Jedes offene Fenster dieses Ordners wird hier
+	// informiert, solange m_TheToc noch lesbar ist.
+	if (m_TheToc)
+	{
+		CFrameWnd* pMain = DYNAMIC_DOWNCAST(CFrameWnd, AfxGetApp()->m_pMainWnd);
+		if (m_TheToc)
+		{
+			CWnd* pMain = AfxGetMainWnd();
+			HWND hMDIClient = pMain ?
+				::FindWindowEx(pMain->GetSafeHwnd(), NULL, _T("MDIClient"), NULL) : NULL;
+			HWND hChild = hMDIClient ? ::GetWindow(hMDIClient, GW_CHILD) : NULL;
+			while (hChild)
+			{
+				CWnd* pWnd = CWnd::FromHandle(hChild);
+				CTocFrame* pTocFrame = pWnd ? DYNAMIC_DOWNCAST(CTocFrame, pWnd) : NULL;
+				if (pTocFrame)
+					pTocFrame->E240NotifySummaryDying(this);
+				hChild = ::GetWindow(hChild, GW_HWNDNEXT);
+			}
+		}
+	
+	}
 
 	// Clean up pointers used to undo state changes when a comp is cancelled
 	if (m_ResponseSum)

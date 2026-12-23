@@ -1420,8 +1420,25 @@ CTridentView::WriteTempFile(
 		
 		ASSERT_KINDOF(CMessageDoc, pDoc);
 		
+		// BEFUND E-240 (Crash 22.12.2026): Lebendcheck vor dem Lesen.
+		// ~CSummary nullt m_Sum im Doc (E-176); ist der TOC schon
+		// weg, ist m_TheToc NULL. Lesen ueber eine abgestandene
+		// Kette ist der Crashpunkt. Kein Zugriff auf pSummary -
+		// die darf selbst der tote Eintrag sein.
+		if ((!pDoc->GetSummary()) || (!pDoc->GetSummary()->m_TheToc))
+		{
+			char szM[160];
+			_snprintf(szM, sizeof(szM),
+				"E-240: WriteTempFile: doc %p ohne gueltige Summary/TOC, nichts geladen",
+				(void*)pDoc);
+			szM[sizeof(szM) - 1] = 0;
+			PutDebugLog(DEBUG_MASK_MISC, szM);
+			bWriteGood = IsNoMessageToDisplayAllowed();
+			break;
+		}
+
 		//	Get the whole message
-		char *	szFullMessage = pDoc->GetFullMessage( RAW );
+		char* szFullMessage = pDoc->GetFullMessage(RAW);
 		
 		// One reason this could fail is if the message couldn't be retrieved from an IMAP server
 		if (!szFullMessage) 
