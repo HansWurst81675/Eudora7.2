@@ -1420,7 +1420,7 @@ CTridentView::WriteTempFile(
 		
 		ASSERT_KINDOF(CMessageDoc, pDoc);
 		
-		// BEFUND E-240 (Crash 22.12.2026): Lebendcheck vor dem Lesen.
+		// BEFUND E-249 (Crash 22.12.2026): Lebendcheck vor dem Lesen.
 		// ~CSummary nullt m_Sum im Doc (E-176); ist der TOC schon
 		// weg, ist m_TheToc NULL. Lesen ueber eine abgestandene
 		// Kette ist der Crashpunkt. Kein Zugriff auf pSummary -
@@ -1429,7 +1429,7 @@ CTridentView::WriteTempFile(
 		{
 			char szM[160];
 			_snprintf(szM, sizeof(szM),
-				"E-240: WriteTempFile: doc %p ohne gueltige Summary/TOC, nichts geladen",
+				"E-249: WriteTempFile: doc %p ohne gueltige Summary/TOC, nichts geladen",
 				(void*)pDoc);
 			szM[sizeof(szM) - 1] = 0;
 			PutDebugLog(DEBUG_MASK_MISC, szM);
