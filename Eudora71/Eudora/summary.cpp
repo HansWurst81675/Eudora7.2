@@ -560,6 +560,34 @@ CSummary::~CSummary()
 	// diese Zusammenfassung (sonst liest CMessageFrame::OnDestroy aus
 	// freigegebenem Speicher).
 	CMessageFrame::E176ZusammenfassungStirbt(this);
+	// BEFUND E-240 (Crash 22.12.2026, AV in strlen via JJFile::Open):
+	// IMAP-Loeschen/Verschieben gibt diese Summary, der Preview-Cache
+	// des offenen TOC-Fensters hielt den Pointer weiter. Die lokale
+	// Liste zeigt die Mail noch (DoPostProcessing resynct nur bei
+	// AutoExpunge), der Preview-Timer laedt sie ueber den toten
+	// Pointer. Jedes offene Fenster dieses Ordners wird hier
+	// informiert, solange m_TheToc noch lesbar ist.
+	if (m_TheToc)
+	{
+		CFrameWnd* pMain = DYNAMIC_DOWNCAST(CFrameWnd, AfxGetApp()->m_pMainWnd);
+		CWnd* pMDIClient = pMain ? pMain->GetMDIClient() : NULL;
+		CWnd* pChild = pMDIClient ? pMDIClient->GetWindow(GW_CHILD) : NULL;
+		while (pChild)
+		{
+			CTocFrame* pTocFrame = DYNAMIC_DOWNCAST(CTocFrame, pChild);
+			if (pTocFrame && (pTocFrame->GetTocDoc() == m_TheToc))
+			{
+				char szM[160];
+				_snprintf(szM, sizeof(szM),
+					"E-240: Summary %p stirbt, TOC %p: Preview-Cache invalidiert",
+					(void*)this, (void*)m_TheToc);
+				szM[sizeof(szM) - 1] = 0;
+				PutDebugLog(DEBUG_MASK_MISC, szM);
+				pTocFrame->InvalidateCachedPreviewSummary(this, true);
+			}
+			pChild = pChild->GetWindow(GW_HWNDNEXT);
+		}
+	}
 
 	// Clean up pointers used to undo state changes when a comp is cancelled
 	if (m_ResponseSum)

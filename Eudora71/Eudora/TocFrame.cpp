@@ -3486,6 +3486,31 @@ bool CTocFrame::CheckPreviewSelection()
 	SummaryArrayT		currentPreviewSummaryArray;
 	GetSelectedSummaries(currentPreviewSummaryArray);
 
+	// BEFUND E-240 (Crash 22.12.2026, AV in strlen via JJFile::Open):
+	   // Der Cache lief ueber CSummary-Objekte, die der IMAP-Loescher
+	   // (E-83) in der Zwischenzeit freigab. Der Heap reblockt die
+	   // Adresse, der Pointer ist nicht NULL, und der Vergleich
+	   // unten erkennt die Aenderung nicht. Eine lebende Summary
+	   // dieses Ordners hat IMMER m_TheToc == pTocDoc; alles
+	   // andere ist abgestanden und wird hier vor dem Vergleich
+	   // verworfen.
+	{
+		int nSums = currentPreviewSummaryArray.GetSize();
+		for (int i = nSums - 1; i >= 0; i--)
+		{
+			if (currentPreviewSummaryArray[i]->m_TheToc != pTocDoc)
+			{
+				char szM[160];
+				_snprintf(szM, sizeof(szM),
+					"E-240: Preview-Summary %p nicht von diesem TOC (%p), verworfen",
+					(void*)currentPreviewSummaryArray[i], (void*)pTocDoc);
+				szM[sizeof(szM) - 1] = 0;
+				PutDebugLog(DEBUG_MASK_MISC, szM);
+				currentPreviewSummaryArray.RemoveAt(i);
+			}
+		}
+	}
+
 	//	Check to see if the selection has changed or not
 	int		nSelectedItems = currentPreviewSummaryArray.GetSize();
 	bool	bSelectionChanged = m_bCacheInvalidated || (m_previewSummaryArray.GetSize() != nSelectedItems);
@@ -3554,21 +3579,21 @@ bool CTocFrame::CheckPreviewSelection()
 }
 
 
-void CTocFrame::OnTimer(UINT nIDEvent) 
+void CTocFrame::OnTimer(UINT nIDEvent)
 {
 	if (nIDEvent == kCheckPreviewSelection)
 	{
 		//	Don't bother checking for preview change if the user is currently doing
 		//	something, such as using navigation keys, delete keys, or either mouse button.
-		short	keyState = static_cast<short>( GetAsyncKeyState(VK_UP) | GetAsyncKeyState(VK_DOWN) |
-											   GetAsyncKeyState(VK_LEFT) | GetAsyncKeyState(VK_RIGHT) |
-											   GetAsyncKeyState(VK_PRIOR) | GetAsyncKeyState(VK_NEXT) |
-											   GetAsyncKeyState(VK_BACK) | GetAsyncKeyState(VK_DELETE) |
-											   GetAsyncKeyState(VK_LBUTTON) | GetAsyncKeyState(VK_RBUTTON) );
+		short keyState = static_cast<short>(GetAsyncKeyState(VK_UP) | GetAsyncKeyState(VK_DOWN) |
+			GetAsyncKeyState(VK_LEFT) | GetAsyncKeyState(VK_RIGHT) |
+			GetAsyncKeyState(VK_PRIOR) | GetAsyncKeyState(VK_NEXT) |
+			GetAsyncKeyState(VK_BACK) | GetAsyncKeyState(VK_DELETE) |
+			GetAsyncKeyState(VK_LBUTTON) | GetAsyncKeyState(VK_RBUTTON));
 
 		//	Be sure to only check the most significant bit. The least significant bit can also be set
 		//	to indicate that the key state has changed since the last call to GetAsyncKeyState.
-		if ( (keyState & 0x8000) == 0 )
+		if ((keyState & 0x8000) == 0)
 		{
 			KillTimer(m_nCheckPreviewSelectionTimerID);
 			m_nCheckPreviewSelectionTimerID = 0;
@@ -3580,26 +3605,47 @@ void CTocFrame::OnTimer(UINT nIDEvent)
 		//	We got the timer message, kill the auto mark as read timer
 		KillTimer(m_nCheckAutoMarkAsReadTimerID);
 		m_nCheckAutoMarkAsReadTimerID = 0;
-		
+
 		if (m_bPreviewAllowed)
 		{
-			int		nNumSummaries = m_previewSummaryArray.GetSize();
-			
+			int nNumSummaries = m_previewSummaryArray.GetSize();
+
+			// BEFUND E-240 (Crash 22.12.2026, AV in strlen via JJFile::Open):
+			// Dieser Timer liest m_previewSummaryArray direkt, ausserhalb
+			// von CheckPreviewSelection. Die Summary kann zwischen Cache-
+			// Fuellung und diesem Tick vom IMAP-Loescher/Transfer (E-83)
+			// gestorben sein. Ein lebender Eintrag dieses Ordners hat
+			// immer m_TheToc == GetTocDoc(); alles andere wird hier
+			// uebersprungen, statt es zu dereferenzieren.
+			CTocDoc* pTocDoc = GetTocDoc();
+
 			for (int i = 0; i < nNumSummaries; i++)
 			{
-				if (m_previewSummaryArray[i]->m_State == MS_UNREAD)
+				CSummary* pSumAutoRead = m_previewSummaryArray[i];
+
+				if (!pSumAutoRead || (pSumAutoRead->m_TheToc != pTocDoc))
 				{
-					m_previewSummaryArray[i]->SetState(MS_READ);
+					char szM[160];
+					_snprintf(szM, sizeof(szM),
+						"E-240: AutoRead: Summary %p nicht von diesem TOC (%p), uebersprungen",
+						(void*)pSumAutoRead, (void*)pTocDoc);
+					szM[sizeof(szM) - 1] = 0;
+					PutDebugLog(DEBUG_MASK_MISC, szM);
+					continue;
+				}
+
+				if (pSumAutoRead->m_State == MS_UNREAD)
+				{
+					pSumAutoRead->SetState(MS_READ);
 
 					//	If it's an IMAP TOC then we must also set the remote message status
-					if ( m_previewSummaryArray[i]->m_TheToc && m_previewSummaryArray[i]->m_TheToc->IsImapToc() )
-						m_previewSummaryArray[i]->m_TheToc->ImapSetMessageState(m_previewSummaryArray[i], MS_READ);
+					if (pSumAutoRead->m_TheToc && pSumAutoRead->m_TheToc->IsImapToc())
+						pSumAutoRead->m_TheToc->ImapSetMessageState(pSumAutoRead, MS_READ);
 				}
 			}
 		}
 	}
 }
-
 
 /////////////////////////////////////////////////////////////////////////////
 // CTocFrame message handlers
