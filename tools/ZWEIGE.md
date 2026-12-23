@@ -262,6 +262,7 @@ verschweigt, nimmt ihm diese Entscheidung ab.
 | `testlauf 20261207` | 20.11.2026 | testläufe vom 07.12.2026 |
 | `20261207_testrun` | 20.11.2026 | testläufe vom 07.12.2026 |
 | `20261223_fix_crash` | 23.12.2026 | fix crash - i |
+| `20261223_kosmetik` | 23.12.2026 | eine tote variable entfernt |
 
 
 ## Nicht abgestimmt gewesen — der Anlass für diese Datei
