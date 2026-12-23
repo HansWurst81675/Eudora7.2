@@ -3264,6 +3264,22 @@ CTocDoc* CTocFrame::GetTocDoc()
 	return pTocDoc;
 }
 
+// BEFUND E-240: laeuft aus ~CSummary(). Der TOC-Vergleich passiert
+// hier drin, damit summary.cpp keinen Zugriff auf private Member braucht.
+void CTocFrame::E240NotifySummaryDying(CSummary* pSum)
+{
+	if (!pSum || (pSum->m_TheToc != GetTocDoc()))
+		return;
+
+	char szM[160];
+	_snprintf(szM, sizeof(szM),
+		"E-240: Summary %p stirbt, TOC %p: Preview-Cache invalidiert",
+		(void*)pSum, (void*)GetTocDoc());
+	szM[sizeof(szM) - 1] = 0;
+	PutDebugLog(DEBUG_MASK_MISC, szM);
+
+	InvalidateCachedPreviewSummary(pSum, true);
+}
 ////////////////////////////////////////////////////////////////////////
 // InvalidateCachedPreviewSummary [public]
 //

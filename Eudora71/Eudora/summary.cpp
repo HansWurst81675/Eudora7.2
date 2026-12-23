@@ -570,23 +570,22 @@ CSummary::~CSummary()
 	if (m_TheToc)
 	{
 		CFrameWnd* pMain = DYNAMIC_DOWNCAST(CFrameWnd, AfxGetApp()->m_pMainWnd);
-		CWnd* pMDIClient = pMain ? pMain->GetMDIClient() : NULL;
-		CWnd* pChild = pMDIClient ? pMDIClient->GetWindow(GW_CHILD) : NULL;
-		while (pChild)
+		if (m_TheToc)
 		{
-			CTocFrame* pTocFrame = DYNAMIC_DOWNCAST(CTocFrame, pChild);
-			if (pTocFrame && (pTocFrame->GetTocDoc() == m_TheToc))
+			CWnd* pMain = AfxGetMainWnd();
+			HWND hMDIClient = pMain ?
+				::FindWindowEx(pMain->GetSafeHwnd(), NULL, _T("MDIClient"), NULL) : NULL;
+			HWND hChild = hMDIClient ? ::GetWindow(hMDIClient, GW_CHILD) : NULL;
+			while (hChild)
 			{
-				char szM[160];
-				_snprintf(szM, sizeof(szM),
-					"E-240: Summary %p stirbt, TOC %p: Preview-Cache invalidiert",
-					(void*)this, (void*)m_TheToc);
-				szM[sizeof(szM) - 1] = 0;
-				PutDebugLog(DEBUG_MASK_MISC, szM);
-				pTocFrame->InvalidateCachedPreviewSummary(this, true);
+				CWnd* pWnd = CWnd::FromHandle(hChild);
+				CTocFrame* pTocFrame = pWnd ? DYNAMIC_DOWNCAST(CTocFrame, pWnd) : NULL;
+				if (pTocFrame)
+					pTocFrame->E240NotifySummaryDying(this);
+				hChild = ::GetWindow(hChild, GW_HWNDNEXT);
 			}
-			pChild = pChild->GetWindow(GW_HWNDNEXT);
 		}
+	
 	}
 
 	// Clean up pointers used to undo state changes when a comp is cancelled
