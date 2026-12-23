@@ -153,13 +153,14 @@ Wie viele Befunde jede Stufe hat, und wie viele davon noch offen sind — erzeug
 
 <!-- stufen: Anfang (erzeugt von tools/offene-befunde.pl) -->
 
-| Stufe | offen | erledigt | zusammen |
-|---|---:|---:|---:|
-| **kritisch** | 5 | 66 | 71 |
-| **wichtig** | 24 | 59 | 83 |
-| **unkritisch** | 20 | 42 | 62 |
-| **werkzeug** | 13 | 36 | 49 |
-| zusammen | 62 | 203 | 265 |
+| Stufe | offen | erledigt | ohne Urteilswort | zusammen |
+|---|---:|---:|---:|---:|
+| **kritisch** | 5 | 66 | 0 | 71 |
+| **wichtig** | 24 | 59 | 0 | 83 |
+| **unkritisch** | 20 | 42 | 0 | 62 |
+| **werkzeug** | 13 | 36 | 0 | 49 |
+| ohne Stufe | 0 | 0 | 1 | 1 |
+| zusammen | 62 | 203 | 1 | 266 |
 
 <!-- stufen: Ende -->
 
