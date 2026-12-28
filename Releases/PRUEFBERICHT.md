@@ -3,20 +3,20 @@
 | | |
 |---|---|
 | **Quellstand** | `7.2.2.138` (Paketnummer `7.2.2.138`) |
-| **Commit** | `313b3c46` (Arbeitsbaum sauber) |
-| **Erstellt** | 2026-12-23 12:45 |
+| **Commit** | `1894a536` (Arbeitsbaum sauber) |
+| **Erstellt** | 2026-12-28 09:34 |
 | **Gesamturteil** | **NICHT VOLLSTAENDIG** |
 
 **Dauer** — wer die Tests selbst faehrt, braucht etwa:
 
 | Teil | Dauer | gemessen |
 |---|---|---|
-| Unit-Tests bauen und fahren | 0 min 10 s | dieser Lauf |
-| Schranken mit Rueckfallprobe | 0 min 08 s | dieser Lauf |
+| Unit-Tests bauen und fahren | 0 min 14 s | dieser Lauf |
+| Schranken mit Rueckfallprobe | 0 min 10 s | dieser Lauf |
 | Pruefstand, 110 Faelle, 67 Eudora-Starts | 91 min 16 s | voller Lauf, Ende 2026-11-06 11:30:46 |
-| **zusammen** | **91 min 34 s** | |
+| **zusammen** | **91 min 40 s** | |
 
-Massstab fuer die Pruefstandsfaelle ist der Bau in `Eudora71\Bin\Release`: `Eudora 7.2.2.138+313b3c46* 2026-12-23 12:44`. Ein Fall auf einem anderen Bau heisst *ANDERER BAU*.
+Massstab fuer die Pruefstandsfaelle ist der Bau in `Eudora71\Bin\Release`: `Eudora 7.2.2.138+1894a536* 2026-12-28 09:33`. Ein Fall auf einem anderen Bau heisst *ANDERER BAU*.
 
 | Art | Tests | gruen | rot | sonst |
 |---|---|---|---|---|
@@ -51,7 +51,7 @@ Danach `perl tools/pruefbericht.pl` schreibt Bericht und Testbuch neu.
 
 ## 1. Unit-Tests
 
-Gelaufen am **2026-12-23 12:45** gegen den Quelltext von Commit `313b3c46`.
+Gelaufen am **2026-12-28 09:34** gegen den Quelltext von Commit `1894a536`.
 
 <details><summary>Alle 429 Unit-Tests einzeln</summary>
 
@@ -495,7 +495,7 @@ Eine Schranke im `pre-commit` zaehlt nur als Regressionstest, wenn sie ihren
 Rueckfall abweist: die Behebung wird voruebergehend zurueckgenommen, die
 Schranke muss rot werden, danach wird die Datei byte-genau wiederhergestellt
 (`tools/schranken-gegenprobe.pl`, Liste in `tools/regression-schranken.txt`).
-Gelaufen am **2026-12-23 12:45** gegen Commit `313b3c46`.
+Gelaufen am **2026-12-28 09:34** gegen Commit `1894a536`.
 
 | Befund | Schranke | Ergebnis | gemessen |
 |---|---|---|---|
@@ -645,7 +645,7 @@ lief, zaehlt fuer diesen Stand nicht als gruen.
 
 ## 4. Deckung der kritischen Befunde
 
-Von **71** kritischen Befunden haben **68** einen Test, **1** keinen (gezaehlt von `tools/pruefe-regressionstest.pl`). Ohne Test: E-243.
+Von **72** kritischen Befunden haben **68** einen Test, **2** keinen (gezaehlt von `tools/pruefe-regressionstest.pl`). Ohne Test: E-249 E-243.
 
 Solange diese Zahl nicht null ist, sagt ein gruener Bericht nicht, dass
 nichts kaputt ist — er sagt, dass nichts von dem kaputt ist, was geprueft

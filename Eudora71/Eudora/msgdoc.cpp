@@ -1156,6 +1156,19 @@ void CMessageDoc::WriteReadReceipt(BOOL WasAuto)
 	
 	char *pFullMsg = GetFullMessage();
 
+	//
+	// Crash-Fix (28.12.2026): GetFullMessage() koennte NULL/leer sein
+	// (Nachricht zwischen Flag-Check und jetzt loeschbar/unlesbar).
+	// Ohne Rohtext ist fuer eine Lesebestaetigung keine Grundlage da.
+	//
+	if (!pFullMsg || !*pFullMsg)
+	{
+		delete [] pFullMsg;
+		pFile->Delete();
+		delete pFile;
+		return;
+	}
+
 	// get the Persona X-Header, if any
 	CString old_persona = g_Personalities.GetCurrent();
 	BOOL changed_persona = FALSE;
@@ -1186,6 +1199,25 @@ void CMessageDoc::WriteReadReceipt(BOOL WasAuto)
 
 	// To: <...>
 	char *pToHdr = HeaderContents(IDS_MIME_HEADER_READR, pFullMsg);
+
+	//
+	// Crash-Fix (28.12.2026): ohne Disposition-Notification-To-Header
+	// gibt es keinen gueltigen Empfaenger fuer die Lesebestaetigung.
+	// HeaderContents liefert dann NULL, und der alte Code reichte dieses
+	// NULL an PutLine weiter -> EXCEPTION_ACCESS_VIOLATION in MFC mit
+	// FaultAddr=0 (Crash-Dump vom 28.12.2026).  In diesem Fall die
+	// Bestaetigung sauber abbrechen (inkl. Persona-Rueckgaengigmachen
+	// und Loeschen der Temp-Datei).
+	//
+	if (!pToHdr || !*pToHdr)
+	{
+		if (changed_persona)
+			g_Personalities.SetCurrent(old_persona);
+		delete [] pFullMsg;
+		pFile->Delete();
+		delete pFile;
+		return;
+	}
 	pFile->Put(CRString(IDS_HEADER_TO));
 	pFile->Put(' ');
 	pFile->PutLine(pToHdr);
