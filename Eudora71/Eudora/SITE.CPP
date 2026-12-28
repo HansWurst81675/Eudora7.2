@@ -323,6 +323,27 @@ void CSite::Close(BOOL fCommit)
         m_pIOleIPObject->InPlaceDeactivate();
 	}
 
+	// Crash-Fix (28.12.2026), Crash 3: zwei Defekte.
+	// (1) OnInPlaceDeactivate (IIPSITE.CPP) hat m_pIOleIPObject
+	//     nur freigegeben, nicht auf NULL gesetzt -> dangling
+	//     Pointer. Deshalb jetzt explizit nullen.
+	// (2) Das Objekt-Fenster (IE_Server) existiert hier noch.
+	//     Laut OLE-Spec zerstoert der CONTAINER es NACH
+	//     InPlaceDeactivate - waehrend das Dokument noch
+	//     konsistent ist. In der DestroyWindow-Kaskade fehlte
+	//     genau dieser Schritt (IE_Server starb zuerst) ->
+	//     mshtml.dll AV READ NULL+0x11D.
+	if ( m_pTridentView != NULL )
+	{
+		HWND hObjWnd = m_pTridentView->GetObjectWnd();
+		if ( hObjWnd != NULL && ::IsWindow( hObjWnd ) )
+		{
+			::DestroyWindow( hObjWnd );
+		}
+		m_pTridentView->SetObjectWnd( NULL );
+	}
+	SetIPObject( NULL );
+
 	if( m_pCP != NULL )
 	{
 		m_pCP->Unadvise( m_dwCookie );

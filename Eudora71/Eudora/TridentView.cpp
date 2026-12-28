@@ -1044,6 +1044,35 @@ BOOL		bShowUI )
 
 void CTridentView::OnDestroy() 
 {
+	// Crash-Fix (28.12.2026), Crash 3: im Normalfall laeuft der OLE-
+	// Abbau bereits VORHER ueber TridentClose() im OnClose der Frame.
+	// Wenn hier m_pSite != NULL ist, hat die DestroyWindow-Kaskade
+	// das Objekt-Fenster zuerst getoetet - genau der Zustand, der in
+	// mshtml.dll abstuerzt. SPURMARKE E-302 sagt, ob das je vorkommt.
+	if ( m_pSite != NULL )
+	{
+		char szM[160];
+		const char *szFenster = ( m_hWndObj == NULL ) ? "nie" :
+			( ::IsWindow( m_hWndObj ) ? "lebendig" : "tot" );
+		_snprintf(szM, sizeof(szM),
+			"E-302 trident: OnDestroy mit lebendem Site (0x%08X), "
+			"Objekt-Fenster=%s - Kaskade lief vorab",
+			(unsigned long) (UINT_PTR) m_pSite, szFenster);
+		szM[sizeof(szM) - 1] = 0;
+		PutDebugLog(DEBUG_MASK_MISC, szM);
+	}
+
+	TridentClose();
+
+	CView::OnDestroy();
+}
+
+// Crash-Fix (28.12.2026), Crash 3: kontrollierter, idempotenter
+// OLE-Abbau. Koerper identisch mit dem alten OnDestroy-Koerper
+// (Swap auf NULL gegen Reentry, Close, Release). Zweiter Aufruf
+// (aus OnDestroy) laeuft leer.
+void CTridentView::TridentClose()
+{
 	if ( m_pSite != NULL )
 	{
 		CSite *pSite = m_pSite;			//Prevents reentry
@@ -1053,8 +1082,6 @@ void CTridentView::OnDestroy()
 
 		ReleaseInterface(pSite);
 	}
-
-	CView::OnDestroy();
 }
 void CTridentView::OnCopy() 
 {
