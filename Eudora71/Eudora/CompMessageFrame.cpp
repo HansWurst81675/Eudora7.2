@@ -987,6 +987,18 @@ void CCompMessageFrame::SetCheck( UINT nCommandID, BOOL bChecked )
 	INT		iIndex;
 	UINT	uStyle;
 
+	//
+	// Crash-Fix (28.12.2026): E-182 - jede explizite
+	// Button-Zustandssetzung protokollieren, damit aus dem
+	// Log sichtbar ist, woher der Zustand des Receipt-
+	// Buttons kommt.
+	//
+	{
+		CString strMeldung;
+		strMeldung.Format( _T("E-182 SetCheck: ID=%d checked=%d" ), nCommandID, bChecked ? 1 : 0 );
+		PutDebugLog( DEBUG_MASK_MISC, strMeldung );
+	}
+
 	iIndex = m_pToolBar->CommandToIndex( nCommandID );
 
 	if( iIndex >= 0 )
@@ -1314,7 +1326,41 @@ void CCompMessageFrame::OnReturnReceipt()
 	VERIFY( pDoc = ( CCompMessageDoc* ) GetActiveDocument() );
 	VERIFY( pSummary = pDoc->m_Sum );
 
-	if( GetCheck( ID_RETURN_RECEIPT ) )
+	//
+	// Crash-Fix (28.12.2026): Der Receipt-Flag wird jetzt
+	// direkt auf der Summary umgeschaltet, statt den
+	// sichtbaren Button-Zustand (GetCheck) als Eingabe zu
+	// nehmen. Das TBBS_CHECKED-Bit in der Vendor-Toolbar war
+	// unzuverlaessig: das Icon federte nach dem Klick zurueck,
+	// und es war zeitlich nicht klar, wann das Bit relativ
+	// zu diesem Handler getoggelt wird. Der Flag ist die
+	// einzige Quelle der Wahrheit: beim Senden wird genau er
+	// gelesen (sendmail.cpp: ReturnReceipt()||ReadReceipt()).
+	// Der sichtbare Button-Zustand wird in
+	// OnUpdateReturnReceipt (E-180) nach jedem UI-Update
+	// auf den Flag synchronisiert.
+	//
+	// E-181: Zustand vor und nach dem Toggle protokollieren
+	// (inkl. sichtbarem Button-Zustand GetCheck zum
+	// Vergleich).
+	//
+	{
+		CString strMeldung;
+		strMeldung.Format(
+			_T("E-181 OnReturnReceipt: vor Toggle Sum=0x%08X GetCheck=%d Read=%d Return=%d Flags=0x%04X"),
+			(unsigned long) (UINT_PTR) pSummary,
+			GetCheck( ID_RETURN_RECEIPT ) ? 1 : 0,
+			pSummary->ReadReceipt() ? 1 : 0,
+			pSummary->ReturnReceipt() ? 1 : 0,
+			pSummary->GetFlags() );
+		PutDebugLog( DEBUG_MASK_MISC, strMeldung );
+	}
+
+	if( pSummary->ReadReceipt() || pSummary->ReturnReceipt() )
+	{
+		pSummary->UnsetFlag( MSF_READ_RECEIPT | MSF_RETURN_RECEIPT );
+	}
+	else
 	{
 		pSummary->SetFlag( MSF_READ_RECEIPT );
 
@@ -1323,12 +1369,20 @@ void CCompMessageFrame::OnReturnReceipt()
 			pSummary->SetFlag( MSF_RETURN_RECEIPT );
 		}
 	}
-	else
-	{
-		pSummary->UnsetFlag( MSF_READ_RECEIPT | MSF_RETURN_RECEIPT );
-	}
 
 	pDoc->SetModifiedFlag( TRUE );
+
+	{
+		CString strMeldung;
+		strMeldung.Format(
+			_T("E-181 OnReturnReceipt: nach Toggle Sum=0x%08X GetCheck=%d Read=%d Return=%d Flags=0x%04X"),
+			(unsigned long) (UINT_PTR) pSummary,
+			GetCheck( ID_RETURN_RECEIPT ) ? 1 : 0,
+			pSummary->ReadReceipt() ? 1 : 0,
+			pSummary->ReturnReceipt() ? 1 : 0,
+			pSummary->GetFlags() );
+		PutDebugLog( DEBUG_MASK_MISC, strMeldung );
+	}
 }
 
 
@@ -1339,30 +1393,39 @@ void CCompMessageFrame::OnUpdateReturnReceipt( CCmdUI* pCmdUI )
 
 	//
 	// Crash-Fix (28.12.2026): Das Receipt-Icon ist ein
-	// TBBS_CHECKBOX-Button. Der Klick toggelt ihn und
-	// OnReturnReceipt schreibt das Flag in die Summary. Der
-	// generische OkIfEditable-Handler in der Message-Map rief
-	// aber nie SetCheck() - jeder UI-Update-Zyklus (nach
-	// jedem Klick, bei jedem Fokuswechsel) wendete den
-	// CCmdUI-Zustand an und loeschte TBBS_CHECKED: das Icon
-	// federte sichtbar zurueck, der User konnte nicht sehen,
-	// ob die Lesebestaetigung aktiv ist.
+	// TBBS_CHECKBOX-Button. Der generische OkIfEditable-
+	// Handler rief nie SetCheck(), daher konnte das Icon
+	// den aktivierten Zustand nicht halten. Jetzt: Enable
+	// wie OkIfEditable, plus SetCheck aus dem echten
+	// Summary-Flag (Quelle der Wahrheit). Dazu der direkte
+	// SetCheck-Memberaufruf als Rueckfallebene: derselbe
+	// SetButtonStyle-Weg, den OnCreateClient (E-34) mit
+	// Erfolg nutzt, falls die Leiste den CCmdUI-Zustand
+	// fuer CHECKBOX-Buttons nicht anwendet.
 	//
-	// Jetzt: Enable wie OkIfEditable, plus SetCheck() aus dem
-	// echten Summary-Flag (Quelle der Wahrheit). Nach jedem
-	// UI-Update zeigt der Button den tatsaechlichen Zustand
-	// und bleibt gedrueckt, solange die Lesebestaetigung
-	// aktiv ist. Die Klick-Sequenz bleibt konsistent: Toggle
-	// -> Handler schreibt Flag -> UI-Update setzt das
-	// Sichtbare auf das Flag (== getoggelter Zustand) ->
-	// kein Flackern, kein Zustandverlust.
+	// E-180: jeder Sync wird protokolliert (Sum-Ptr, Flag,
+	// gesetzter Wert), damit das Log zeigt, welchen Zustand
+	// der Button bei jedem UI-Update bekommt.
 	//
-
 	VERIFY( pDoc = ( CCompMessageDoc* ) GetActiveDocument() );
 	pSummary = ( pDoc ? pDoc->m_Sum : NULL );
 
+	BOOL bAn = ( pSummary && ( pSummary->ReadReceipt() || pSummary->ReturnReceipt() ) );
+
+	{
+		CString strMeldung;
+		strMeldung.Format(
+			_T("E-180 OnUpdateReturnReceipt: Sum=0x%08X Read=%d Return=%d -> SetCheck(%d)"),
+			(unsigned long) (UINT_PTR) pSummary,
+			pSummary ? ( pSummary->ReadReceipt() ? 1 : 0 ) : -1,
+			pSummary ? ( pSummary->ReturnReceipt() ? 1 : 0 ) : -1,
+			bAn ? 1 : 0 );
+		PutDebugLog( DEBUG_MASK_MISC, strMeldung );
+	}
+
 	pCmdUI->Enable( pSummary && !pSummary->CantEdit() );
-	pCmdUI->SetCheck( pSummary && ( pSummary->ReadReceipt() || pSummary->ReturnReceipt() ) );
+	pCmdUI->SetCheck( bAn );
+	SetCheck( ID_RETURN_RECEIPT, bAn );
 }
 
 
