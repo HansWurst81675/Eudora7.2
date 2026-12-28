@@ -63,7 +63,7 @@ protected:
 	afx_msg void OnNcLButtonDblClk(UINT nHitTest, CPoint point);
 	afx_msg void OnDestroy();
 	afx_msg void OnSize(UINT nType, int cx, int cy);
-	afx_msg BOOL OnClose(); // Crash-Fix (28.12.2026): Trident-OLE-Abbau vor Kaskade
+	afx_msg void OnClose(); // Crash-Fix (28.12.2026): Trident-OLE-Abbau vor Kaskade (void wie uebrige OnClose im Codebase)
 	//}}AFX_MSG
 
 	virtual BOOL OnCreateClient(

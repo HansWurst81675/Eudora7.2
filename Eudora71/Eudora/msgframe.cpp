@@ -140,7 +140,7 @@ END_MESSAGE_MAP()
 // Override), daher ist das fruehe Teardown sicher. Fuer Compose
 // (CCompMessageFrame : CMessageFrame) ist das ein no-op: deren
 // View ist kein Trident-View.
-BOOL CMessageFrame::OnClose()
+void CMessageFrame::OnClose()
 {
 	CWnd *pPane = m_wndSplitter.GetPane(0, 0);
 	if (pPane != NULL && pPane->IsKindOf(RUNTIME_CLASS(CTridentView)))
@@ -154,7 +154,7 @@ BOOL CMessageFrame::OnClose()
 		PutDebugLog(DEBUG_MASK_MISC, szM);
 		static_cast<CTridentView*>(pPane)->TridentClose();
 	}
-	return CMDIChild::OnClose();
+	CMDIChild::OnClose(); // Muster: CTocFrame::OnClose -> CMDIChildTarget::OnClose()
 }
 
 
