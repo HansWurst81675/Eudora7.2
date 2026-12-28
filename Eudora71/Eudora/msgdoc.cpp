@@ -951,8 +951,21 @@ BOOL CMessageDoc::SaveModified()
 		ASSERT(AfxIsValidAddress(m_Sum, sizeof(CSummary)));
 		ASSERT(m_Sum->IsKindOf(RUNTIME_CLASS(CSummary)));
 		
+		//
+		// Crash-Fix (28.12.2026): TOC-Pointer und TOC-
+		// Mitgliedschaft mitpruefen. SaveModified laeuft beim
+		// Schliessen des Nachrichtenfensters; wurde die Summary in
+		// der Zwischenzeit geloest (Mail-Abruf + Filtern), zeigt der
+		// Block im Speicher noch "gueltig" (AfxIsValidAddress
+		// prueft nur Adressierbarkeit), aber der Eintrag ist aus der
+		// TOC-Liste verschwunden. GetSumList().Find() zeigt das am
+		// lebenden TOC, ohne den m_Sum-Block zu dereferenzieren.
+		//
 		if (AfxIsValidAddress(m_Sum, sizeof(CSummary)) &&
 			m_Sum->IsKindOf(RUNTIME_CLASS(CSummary)) &&
+			m_Sum->m_TheToc &&
+			AfxIsValidAddress(m_Sum->m_TheToc, sizeof(CTocDoc)) &&
+			m_Sum->m_TheToc->GetSumList().Find(m_Sum) != NULL &&
 			m_Sum->IsComp() == FALSE &&
 			m_Sum->ReadReceipt())
 		{
@@ -1154,6 +1167,43 @@ void CMessageDoc::WriteReadReceipt(BOOL WasAuto)
 	if (!pFile)
 		return;
 	
+	//
+	// Crash-Fix (28.12.2026): m_Sum ist hier nur ein Pointer auf
+	// die CSummary im Ordner. Wenn der Ordner zwischen dem
+	// RR-Flag-Check in SaveModified und jetzt resynchronisiert
+	// wurde oder der Eintrag durch einen Filter verschoben wurde
+	// (Mail-Abruf + Filtern), kann die CSummary bereits geloest
+	// sein. ~CSummary nullt m_Sum nur, wenn FindMessageDoc() das
+	// Dokument noch findet - im Filter-Wettrennen ist das nicht
+	// garantiert. Die Crash-Dumps vom 28.12.2026 (EXCEPTION_
+	// ACCESS_VIOLATION in mfc140.dll, direkt aus dieser Funktion
+	// aufgerufen, E-249 "Summary stirbt" 20 s vorher) passen
+	// genau zu diesem Zustand.
+	//
+	// Die Pruefung dereferenziert m_Sum nur nach Adress- und
+	// Typcheck; die TOC-Mitgliedschaft prueft GetSumList().
+	// Find() am lebenden TOC-Objekt (reiner Pointervergleich,
+	// liest den m_Sum-Block nicht) - sicher auch bei
+	// haeingendem Pointer.
+	//
+	if (!m_Sum ||
+		!AfxIsValidAddress(m_Sum, sizeof(CSummary)) ||
+		!m_Sum->IsKindOf(RUNTIME_CLASS(CSummary)) ||
+		!m_Sum->m_TheToc ||
+		!AfxIsValidAddress(m_Sum->m_TheToc, sizeof(CTocDoc)) ||
+		m_Sum->m_TheToc->GetSumList().Find(m_Sum) == NULL)
+	{
+		CString strMeldung;
+		strMeldung.Format(
+			_T("E-179 CMessageDoc::WriteReadReceipt: m_Sum ungueltig (0x%08X) - ")
+			_T("Lesebestaetigung abgebrochen (Summary vermutlich bereits geloest)."),
+			(unsigned long) (UINT_PTR) m_Sum);
+		PutDebugLog(DEBUG_MASK_MISC, strMeldung);
+		pFile->Delete();
+		delete pFile;
+		return;
+	}
+	
 	char *pFullMsg = GetFullMessage();
 
 	//
@@ -1224,10 +1274,41 @@ void CMessageDoc::WriteReadReceipt(BOOL WasAuto)
 	delete [] pToHdr;
 
 	// Subject: Notification for "..."
-	char NewSubject[256];
+	//
+	// Crash-Fix (28.12.2026): zwei Defekte in einer Zeile. (a)
+	// m_Sum->GetSubject() liest die Summary erneut - sie kann
+	// zwischen dem Check oben und jetzt geloest sein
+	// (Filter-Wettrennen beim Mail-Abruf); Rueckgabe ist ein
+	// roher Pointer in Summary-Speicher. (b) sprintf ohne
+	// Laengenkontrolle in ein festes 256-Byte-Stack-Buffer:
+	// Subjekte sind user-/angreiferbestimmt, "Fwd: Re: Re: ..."
+	// -Ketten koennen ueber 256 Zeichen werden -> Stack-
+	// Ueberlauf mit deterministischem Muster (beide Crash-Dumps
+	// vom 28.12.2026 zeigen identische Register
+	// ECX/EDX = EB7FFFFF/EB7FFFEF).
+	//
+	// Jetzt: m_Sum inkl. TOC-Mitgliedschaft pruefen und das
+	// Subject ueber CString::Format bilden - kein festes
+	// Buffer, kein unbeschranktes Stack-Schreiben.
+	//
 	pFile->Put(CRString(IDS_HEADER_SUBJECT));
 	pFile->Put(' ');
-	sprintf(NewSubject, CRString(IDS_MIME_SUBJECT_RETURN), m_Sum->GetSubject());
+	CString NewSubject;
+	if (m_Sum &&
+		AfxIsValidAddress(m_Sum, sizeof(CSummary)) &&
+		m_Sum->IsKindOf(RUNTIME_CLASS(CSummary)) &&
+		m_Sum->m_TheToc &&
+		m_Sum->m_TheToc->GetSumList().Find(m_Sum) != NULL)
+	{
+		NewSubject.Format(CRString(IDS_MIME_SUBJECT_RETURN), m_Sum->GetSubject());
+	}
+	else
+	{
+		// Summary ist in der Zwischenzeit weg - MDN trotzdem
+		// schreiben, nur ohne Subjekt-Angabe (der MIME-Header
+		// bleibt gueltig).
+		NewSubject = CRString(IDS_MIME_SUBJECT_RETURN);
+	}
 	pFile->PutLine(NewSubject);
 
 	// MIME-Version: 1.0
@@ -1301,7 +1382,14 @@ void CMessageDoc::WriteReadReceipt(BOOL WasAuto)
 	char VersionBuf[256];
 	pFile->Put(CRString(IDS_MIME_REPORTING_UA));
 	sprintf(VersionBuf, CRString(IDS_SMTP_HEADER_VERSION), (const char*)CRString(IDS_VERSION));
-	pFile->PutLine(strchr(VersionBuf, ' ') + 1);
+	//
+	// Crash-Fix (28.12.2026): enthaelt das Format keine
+	// Leerstelle, liefert strchr NULL und "+ 1" einen
+	// ungueltigen Zeiger. Jetzt pruefen; Fallback ist der
+	// komplette formatierte String.
+	//
+	char *pVersionAfterSpace = strchr(VersionBuf, ' ');
+	pFile->PutLine(pVersionAfterSpace ? pVersionAfterSpace + 1 : VersionBuf);
 
 	// Final-Recipient: rfc822; <x@y.com>
 	pFile->Put(CRString(IDS_MIME_FINAL_RECIPIENT));
