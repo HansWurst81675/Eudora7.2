@@ -109,6 +109,19 @@ public:
 // Implementation
 public:
 	virtual ~CTridentView();
+
+	// Crash-Fix (28.12.2026), Crash 3: kontrollierter, idempotenter
+	// OLE-Abbau. Muss VOR der DestroyWindow-Kaskade laufen (im OnClose
+	// der Frame), weil die Kaskade das IE_Server-Fenster des Trident-
+	// Dokuments vor CTridentView::OnDestroy toetet und mshtml.dll dann
+	// abstuerzt (AV READ NULL+0x11D). Zweiter Aufruf ist ein no-op.
+	void TridentClose();
+
+	// Crash-Fix (28.12.2026), Crash 3: CSite::Close braucht Zugriff auf
+	// das Objekt-Fenster (IE_Server), um es NACH InPlaceDeactivate
+	// selbst zu zerstoeren (OLE-Spec: der Container macht das).
+	HWND GetObjectWnd() const { return m_hWndObj; }
+	void SetObjectWnd( HWND in_hWnd ) { m_hWndObj = in_hWnd; }
 #ifdef _DEBUG
 	virtual void AssertValid() const;
 	virtual void Dump(CDumpContext& dc) const;

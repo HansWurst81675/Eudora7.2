@@ -14,6 +14,7 @@
 #include "newmbox.h"
 #include "tocdoc.h"
 #include "tocview.h"
+#include "TridentView.h" // Crash-Fix (28.12.2026)
 
 #include "compmsgd.h" //for SetQueueStatus
 #include "QCCommandActions.h"
@@ -125,8 +126,36 @@ BEGIN_MESSAGE_MAP(CMessageFrame, CMDIChild)
 	ON_WM_DESTROY()
 	ON_WM_SIZE()
 	ON_WM_CREATE()
+	ON_WM_CLOSE() // Crash-Fix (28.12.2026)
 	//}}AFX_MSG_MAP
 END_MESSAGE_MAP()
+
+
+// Crash-Fix (28.12.2026), Crash 3: der DestroyWindow-Abbau toetet
+// zuerst die KIND-Fenster - also das IE_Server-Fenster des Trident-
+// Dokuments - und CTridentView::OnDestroy laeuft erst danach.
+// mshtml.dll crasht da (AV READ NULL+0x11D). Deshalb: das OLE-
+// Objekt VOR dem Fensterabbau kontrolliert deaktivieren. Ein Close
+// wird in diesem Codebase nie abgebrochen (keine OnCloseFrame-
+// Override), daher ist das fruehe Teardown sicher. Fuer Compose
+// (CCompMessageFrame : CMessageFrame) ist das ein no-op: deren
+// View ist kein Trident-View.
+BOOL CMessageFrame::OnClose()
+{
+	CWnd *pPane = m_wndSplitter.GetPane(0, 0);
+	if (pPane != NULL && pPane->IsKindOf(RUNTIME_CLASS(CTridentView)))
+	{
+		char szM[128];
+		_snprintf(szM, sizeof(szM),
+			"E-301 trident: kontrollierter OLE-Abbau vor Kaskade "
+			"(MessageFrame, View 0x%08X)",
+			(unsigned long) (UINT_PTR) pPane);
+		szM[sizeof(szM) - 1] = 0;
+		PutDebugLog(DEBUG_MASK_MISC, szM);
+		static_cast<CTridentView*>(pPane)->TridentClose();
+	}
+	return CMDIChild::OnClose();
+}
 
 
 /////////////////////////////////////////////////////////////////////////////

@@ -3615,16 +3615,6 @@ void CTocFrame::OnTimer(UINT nIDEvent)
 			m_nCheckPreviewSelectionTimerID = 0;
 			CheckPreviewSelection();
 		}
-		else
-		{
-			// Crash-Fix (28.12.2026): Der Timer ist One-Shot. Lag beim Fire
-			// noch eine Taste oder der Maus-Button, wurde der Check bisher
-			// still verworfen und kam nie wieder - ein fuer den Trident-
-			// Abbruch gesetzter 10ms-Retry war damit endgueltig verloren
-			// (leere Vorschau bis zum naechsten Fenster-Event). Timer jetzt
-			// neu setzen, damit der Check kurz darauf erneut laeuft.
-			m_nCheckPreviewSelectionTimerID = SetTimer(kCheckPreviewSelection, 100, NULL);
-		}
 	}
 	else if (nIDEvent == kCheckAutoMarkAsRead)
 	{
@@ -3889,18 +3879,9 @@ bool CTocFrame::DoPreviewDisplay()
 		if (bTrident)
 		{
 			MSG		msg;
-			UINT	nMessage = 0;
+			PeekMessage(&msg, NULL, 0, 0, PM_NOREMOVE);
 
-			// Crash-Fix (28.12.2026): PeekMessage liefert bei leerer
-			// Queue FALSE zurueck und laesst msg unveraendert. msg.message
-			// war in dem Fall Stack-Muell: Lag der im Maus-/Tastenbereich,
-			// brach DoPreviewDisplay auch ohne echte Eingabe ab. Der 10ms-
-			// Retry liest an derselben Stack-Position denselben Inhalt
-			// wieder, laedt also nie - die Vorschau blieb dauerhaft leer,
-			// bis das Fenster neu geoeffnet wurde. msg.message wird daher
-			// nur gelesen, wenn PeekMessage tatsaechlich etwas gefunden hat.
-			if (PeekMessage(&msg, NULL, 0, 0, PM_NOREMOVE))
-				nMessage = msg.message;
+			UINT	nMessage = msg.message;
 
 			//	Check for fundamental user input - i.e. mouse clicks and key presses
 			//	*before* we even continue with loading.
@@ -4067,6 +4048,25 @@ void CTocFrame::OnClose()
 {
 	// Make sure we have a wait cursor in case this takes a while
 	CCursor		waitCursor;
+	// Crash-Fix (28.12.2026), Crash 3: die Trident-Preview (Pane 1,0,
+	// CTridentPreviewView) muss VOR dem Fensterabbau kontrolliert
+	// deaktiviert werden - sonst toetet die Kaskade das IE_Server-
+	// Fenster zuerst und mshtml.dll crasht (AV READ NULL+0x11D).
+	// Gleicher Mechanismus wie CMessageFrame::OnClose.
+	{
+		CWnd *pPane = m_wndSplitter.GetPane(1, 0);
+		if (pPane != NULL && pPane->IsKindOf(RUNTIME_CLASS(CTridentView)))
+		{
+			char szM[128];
+			_snprintf(szM, sizeof(szM),
+				"E-301 trident: kontrollierter OLE-Abbau vor Kaskade "
+				"(TocFrame/Preview, View 0x%08X)",
+				(unsigned long) (UINT_PTR) pPane);
+			szM[sizeof(szM) - 1] = 0;
+			PutDebugLog(DEBUG_MASK_MISC, szM);
+			static_cast<CTridentView*>(pPane)->TridentClose();
+		}
+	}
 	
 	//
 	// At this point, we're definitely going away, so
