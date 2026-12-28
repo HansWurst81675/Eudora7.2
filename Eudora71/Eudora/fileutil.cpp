@@ -714,14 +714,16 @@ COMMANDLINE_TYPE GetCommandType(LPCTSTR cmdLine)
 
 
 //
-// Crash-Fix (28.12.2026): return TRUE only if s is a readable, valid
-// filename.  Callers occasionally pass NULL or dangling pointers here
-// (observed crashes: EXCEPTION_ACCESS_VIOLATION in strlen() and in MFC
-// with FaultAddr=0, both reached via CopyAttachmentFile).  The __try
-// block catches pointers into inaccessible memory that a plain
-// dereference would crash on.  Kept in a separate function because
-// MSVC forbids __try in functions that contain C++ objects with
-// destructors.
+// Crash-Fix (28.12.2026): return TRUE only if s is a readable,
+// NUL-terminated string.  Callers occasionally pass NULL or
+// dangling pointers here (observed crashes: EXCEPTION_ACCESS_
+// VIOLATION in strlen() and in MFC with FaultAddr=0, both
+// reached via CopyAttachmentFile).  The __try block walks the
+// string - exactly what the CString ctor (strlen) does - so a
+// pointer into inaccessible memory faults here and is caught,
+// instead of crashing later.  Kept in a separate function
+// because MSVC forbids __try in functions that contain C++
+// objects with destructors.
 //
 static BOOL IsValidAttachmentFilename(const char* s)
 {
@@ -730,7 +732,10 @@ static BOOL IsValidAttachmentFilename(const char* s)
 
 	__try
 	{
-		return CFile::IsValidPath(s);
+		const char* p = s;
+		while (*p != 0)
+			p++;
+		return TRUE;
 	}
 	__except (EXCEPTION_EXECUTE_HANDLER)
 	{
