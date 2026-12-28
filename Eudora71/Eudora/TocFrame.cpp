@@ -3615,6 +3615,16 @@ void CTocFrame::OnTimer(UINT nIDEvent)
 			m_nCheckPreviewSelectionTimerID = 0;
 			CheckPreviewSelection();
 		}
+		else
+		{
+			// Crash-Fix (28.12.2026): Der Timer ist One-Shot. Lag beim Fire
+			// noch eine Taste oder der Maus-Button, wurde der Check bisher
+			// still verworfen und kam nie wieder - ein fuer den Trident-
+			// Abbruch gesetzter 10ms-Retry war damit endgueltig verloren
+			// (leere Vorschau bis zum naechsten Fenster-Event). Timer jetzt
+			// neu setzen, damit der Check kurz darauf erneut laeuft.
+			m_nCheckPreviewSelectionTimerID = SetTimer(kCheckPreviewSelection, 100, NULL);
+		}
 	}
 	else if (nIDEvent == kCheckAutoMarkAsRead)
 	{
@@ -3879,9 +3889,18 @@ bool CTocFrame::DoPreviewDisplay()
 		if (bTrident)
 		{
 			MSG		msg;
-			PeekMessage(&msg, NULL, 0, 0, PM_NOREMOVE);
+			UINT	nMessage = 0;
 
-			UINT	nMessage = msg.message;
+			// Crash-Fix (28.12.2026): PeekMessage liefert bei leerer
+			// Queue FALSE zurueck und laesst msg unveraendert. msg.message
+			// war in dem Fall Stack-Muell: Lag der im Maus-/Tastenbereich,
+			// brach DoPreviewDisplay auch ohne echte Eingabe ab. Der 10ms-
+			// Retry liest an derselben Stack-Position denselben Inhalt
+			// wieder, laedt also nie - die Vorschau blieb dauerhaft leer,
+			// bis das Fenster neu geoeffnet wurde. msg.message wird daher
+			// nur gelesen, wenn PeekMessage tatsaechlich etwas gefunden hat.
+			if (PeekMessage(&msg, NULL, 0, 0, PM_NOREMOVE))
+				nMessage = msg.message;
 
 			//	Check for fundamental user input - i.e. mouse clicks and key presses
 			//	*before* we even continue with loading.
