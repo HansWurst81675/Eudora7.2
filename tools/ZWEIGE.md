@@ -265,6 +265,7 @@ verschweigt, nimmt ihm diese Entscheidung ab.
 | `20261223_kosmetik` | 23.12.2026 | eine tote variable entfernt |
 | `20261223_kosmetik_2` | 23.12.2026 | [E-240](../Intern/BEFUNDE.md#e-240) -> [E-249](../Intern/BEFUNDE.md#e-249) update |
 | `20261228_crash_fix` | 28.12.2026 | fix crash |
+| `20261228_fix_view` | 28.12.2026 | fix view problem |
 
 
 ## Nicht abgestimmt gewesen — der Anlass für diese Datei
