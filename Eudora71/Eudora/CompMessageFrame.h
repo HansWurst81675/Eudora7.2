@@ -63,6 +63,7 @@ protected:
 	afx_msg void OnTabsInBody();
 	afx_msg void OnKeepCopies();
 	afx_msg void OnReturnReceipt();
+	afx_msg void OnUpdateReturnReceipt( CCmdUI* pCmdUI );
 	afx_msg long OnAddAttachment( WPARAM	wParam, LPARAM	lParam );
 	afx_msg long OnSetSignature( WPARAM	wParam, LPARAM	lParam );
 	afx_msg long OnSetPriority( WPARAM wParam, LPARAM lParam );

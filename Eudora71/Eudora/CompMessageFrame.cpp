@@ -262,7 +262,7 @@ BEGIN_MESSAGE_MAP(CCompMessageFrame, CMessageFrame)
 	ON_UPDATE_COMMAND_UI( ID_WORD_WRAP, OkIfEditable )
 	ON_UPDATE_COMMAND_UI( ID_TABS_IN_BODY, OkIfEditable )
 	ON_UPDATE_COMMAND_UI( ID_KEEP_COPIES, OkIfEditable )
-	ON_UPDATE_COMMAND_UI( ID_RETURN_RECEIPT, OkIfEditable )
+	ON_UPDATE_COMMAND_UI( ID_RETURN_RECEIPT, OnUpdateReturnReceipt )
 	ON_UPDATE_COMMAND_UI( IDC_PRIORITY_COMBO, OkIfEditable )
 	ON_UPDATE_COMMAND_UI( IDC_SIGNATURE_COMBO, OkIfEditable )
 	ON_UPDATE_COMMAND_UI( IDC_ENCODING_COMBO, OkIfEditable )
@@ -1329,6 +1329,40 @@ void CCompMessageFrame::OnReturnReceipt()
 	}
 
 	pDoc->SetModifiedFlag( TRUE );
+}
+
+
+void CCompMessageFrame::OnUpdateReturnReceipt( CCmdUI* pCmdUI )
+{
+	CSummary*			pSummary;
+	CCompMessageDoc*	pDoc;
+
+	//
+	// Crash-Fix (28.12.2026): Das Receipt-Icon ist ein
+	// TBBS_CHECKBOX-Button. Der Klick toggelt ihn und
+	// OnReturnReceipt schreibt das Flag in die Summary. Der
+	// generische OkIfEditable-Handler in der Message-Map rief
+	// aber nie SetCheck() - jeder UI-Update-Zyklus (nach
+	// jedem Klick, bei jedem Fokuswechsel) wendete den
+	// CCmdUI-Zustand an und loeschte TBBS_CHECKED: das Icon
+	// federte sichtbar zurueck, der User konnte nicht sehen,
+	// ob die Lesebestaetigung aktiv ist.
+	//
+	// Jetzt: Enable wie OkIfEditable, plus SetCheck() aus dem
+	// echten Summary-Flag (Quelle der Wahrheit). Nach jedem
+	// UI-Update zeigt der Button den tatsaechlichen Zustand
+	// und bleibt gedrueckt, solange die Lesebestaetigung
+	// aktiv ist. Die Klick-Sequenz bleibt konsistent: Toggle
+	// -> Handler schreibt Flag -> UI-Update setzt das
+	// Sichtbare auf das Flag (== getoggelter Zustand) ->
+	// kein Flackern, kein Zustandverlust.
+	//
+
+	VERIFY( pDoc = ( CCompMessageDoc* ) GetActiveDocument() );
+	pSummary = ( pDoc ? pDoc->m_Sum : NULL );
+
+	pCmdUI->Enable( pSummary && !pSummary->CantEdit() );
+	pCmdUI->SetCheck( pSummary && ( pSummary->ReadReceipt() || pSummary->ReturnReceipt() ) );
 }
 
 
