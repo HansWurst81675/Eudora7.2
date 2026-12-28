@@ -713,6 +713,31 @@ COMMANDLINE_TYPE GetCommandType(LPCTSTR cmdLine)
 }
 
 
+//
+// Crash-Fix (28.12.2026): return TRUE only if s is a readable, valid
+// filename.  Callers occasionally pass NULL or dangling pointers here
+// (observed crashes: EXCEPTION_ACCESS_VIOLATION in strlen() and in MFC
+// with FaultAddr=0, both reached via CopyAttachmentFile).  The __try
+// block catches pointers into inaccessible memory that a plain
+// dereference would crash on.  Kept in a separate function because
+// MSVC forbids __try in functions that contain C++ objects with
+// destructors.
+//
+static BOOL IsValidAttachmentFilename(const char* s)
+{
+	if (s == NULL)
+		return FALSE;
+
+	__try
+	{
+		return CFile::IsValidPath(s);
+	}
+	__except (EXCEPTION_EXECUTE_HANDLER)
+	{
+		return FALSE;
+	}
+}
+
 ////////////////////////////////////////////////////////////////////////
 // CopyAttachmentFile [static]
 //
@@ -729,6 +754,19 @@ BOOL CopyAttachmentFile(
 									// file in Eudora attachment directory
 	const char* destFilename)		//(i) optional filename for dest file
 {
+	//
+	// Crash-Fix (28.12.2026): reject NULL / dangling / invalid input
+	// before anything dereferences it.  A bad destFilename used to
+	// crash in strlen() (CString ctor), a bad srcPathname would make
+	// JJFile::Open fail with an error dialog.  Both were observed via
+	// the read-receipt code path.
+	//
+	if (!IsValidAttachmentFilename(destFilename) || srcPathname.IsEmpty())
+	{
+		ASSERT(FALSE);
+		return FALSE;
+	}
+
 	//
 	// Determine the "candidate" filename for the copied attachment
 	// file.  If this filename conflicts with an existing file in the
