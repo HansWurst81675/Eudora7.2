@@ -302,6 +302,19 @@ sondern über den Knopf ***Blah Blah Blah*** in der Leiste des
 Nachrichtenfensters (**bestätigt**, [FAQ 16](FAQ.md#16-wie-blende-ich-alle-kopfzeilen-ein-und-wieder-aus),
 [E-80](../Intern/BEFUNDE.md#e-80)).
 
+**Der Empfangsbestätigungs-Knopf im Verfassen-Fenster** (neu Dezember 2026,
+Zweig `20261228g_fix_crash`) steht wie dieser ebenfalls nicht im Menü,
+sondern im Fenster selbst und ist umschaltend: einmal gedrückt, bleibt er
+gedrückt (von Gregor so bestätigt am 28.12.2026), und Eudora hängt an die
+versendete Nachricht die Kopfzeile `Disposition-Notification-To` — der
+Empfänger kann dann eine Empfangsbestätigung (MDN) zurücksenden. Die
+Absenderadresse dieser Bestätigung auf dem Transportweg legt
+[`MDNSendAddress`](#5-eudoraini-schlüssel-ohne-optionsseite) fest (mit der
+Vorgabe `0` lehnen manche Server die Bestätigung mit `550` ab).
+**Bestätigt** (28.12.2026): der Knopf bleibt gedrückt, die Nachricht ging mit
+der Kopfzeile raus, und die Empfangsbestätigung kam an (`MDNSendAddress=1`,
+keine `550`).
+
 ---
 
 ## 2. Tastenkürzel auf einen Blick

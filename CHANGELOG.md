@@ -10,8 +10,8 @@ Endnummer ([PAKETE](Releases/PAKETE.md#drei-zählungen-und-wie-sie-zusammenhäng
 
 > **Wer hier neu einsteigt:** [ZIEL.md](ZIEL.md) sagt, woran „fertig" gemessen
 > wird, [README.md](README.md) wie man baut und startet, [BEFUNDE.md](Intern/BEFUNDE.md)
-> was im Einzelnen gefunden wurde. Der Abschnitt **Wo man weitermachen kann**
-> ganz unten nennt die offenen Enden mit Fundstelle.
+> was im Einzelnen gefunden wurde, [WEITERMACHEN.md](Intern/WEITERMACHEN.md)
+> wo man weitermachen kann.
 
 ## Noch offen
 
@@ -80,7 +80,7 @@ unten in diesem Dokument unter der jeweiligen Fassung.
 | **[S-6](Intern/BEFUNDE.md#s-6)** | Bereiche überlagern sich | 22.10.2026 an 7.2.0.121 (Quelltext) — **veraltet** | das Nachstellen — ob sich die Bereiche heute überhaupt noch überlagern, ist seit dem 30.08.2026 **nie geprüft** worden. Die beiden damals genannt… |
 | **[NP2-3](Intern/BEFUNDE.md#np2-3)** | BitBltTransparent meldet Erfolg, ohne gezeichnet zu haben | 22.10.2026 an 7.2.0.121 (Quelltext) — **veraltet** | die Behebung selbst — `CPaletteDC::BitBltTransparent` (`OTShim_Werkzeugleiste.cpp:239`) meldet unverändert Erfolg, ohne gezeichnet zu haben. Seit d… |
 | **[NP3-3](Intern/BEFUNDE.md#np3-3)** | Kommentar zu CreateFromBitmap zählt die Aufrufstellen falsch | 22.10.2026 an 7.2.0.121 (Quelltext) — **veraltet** | eine Zeile Text — der Kommentar in `OTShim_Bild.h:326-330` sagt weiterhin *„an drei von fünf Stellen"* und zählt die Aufrufstellen damit falsch.… |
-| **[S-3](Intern/BEFUNDE.md#s-3)** | erster Lauf durch Gregor: drei Beobachtungen | 05.11.2026 an 7.2.2.133 | allein S-3c (die beiden Laufzeitbibliotheken) — `MFC71.DLL` und `MSVCP71.dll` fehlen dauerhaft, damit fallen die Verzeichnisdienste aus (Protokoll `… |
+| **[S-3](Intern/BEFUNDE.md#s-3)** | erster Lauf durch Gregor: drei Beobachtungen | 05.11.2026 an 7.2.2.133 — **veraltet** | allein S-3c (die beiden Laufzeitbibliotheken) — `MFC71.DLL` und `MSVCP71.dll` fehlen dauerhaft, damit fallen die Verzeichnisdienste aus (Protokoll `… |
 | **[NP2-2](Intern/BEFUNDE.md#np2-2)** | SysColorChange() tut nicht, was daneben steht | 22.10.2026 an 7.2.0.121 (Quelltext) — **veraltet** | nur die Berichtigung des irreführenden Kommentars an `OTShim_Werkzeugleiste.cpp:326-328` (**nicht** an den drei Stellen, die hier bis zum 22.10.2026… |
 | **[NP3-2](Intern/BEFUNDE.md#np3-2)** | OnToolHitTest als int statt INT_PTR — x64-Sperre | 22.10.2026 an 7.2.0.121 (Quelltext) — **veraltet** | die Umstellung auf `INT_PTR` — `OnToolHitTest` ist an elf Stellen noch `int`: `OTShim_Reiter.cpp:1032`/`.h:570`, `OTShim_Werkzeugleiste.cpp:595`, `P… |
 | **[PR-2](Intern/BEFUNDE.md#pr-2)** | Nachprüfung des 31.08.: neun Punkte | **nie gemessen** | PR-2.2 bis PR-2.7 einzeln gegen den heutigen Stand prüfen und schließen oder als überholt kennzeichnen (Liste in [PRUEFBERICHT.md](Intern/PRUEFBERICHT.md)… |
@@ -121,6 +121,17 @@ unten in diesem Dokument unter der jeweiligen Fassung.
 > Fortschritt, solange der Anwender nichts damit tun kann.
 
 ---
+
+## 7.2.2.139 — Release (29.12.2026): die Dezember-Crashs behoben (E-249, E-250), Header-Anzeige wieder sichtbar (E-251), Empfangsbestätigung und MDN
+
+Nummer fortlaufend nach Entscheidung 26. Sammelzweig `20261228g_fix_crash` aus `main` (mit 7.2.2.138). Die Bauten 20261229a/b vom 29.12.2026, an denen Gregor alles bestätigt hat, trugen noch die Nummer 7.2.2.138, weil die Fassungsnummer vor dem Bau nicht gehoben wurde ([V-1](Intern/BEFUNDE.md#v-1)); der hier beschriebene Stand trägt 7.2.2.139. Alles aus 7.2.2.138, dazu:
+
+* **Kein Absturz mehr, wenn ein offenes IMAP-Ordnerfenster eine per Filter verschobene oder gelöschte Mail als Vorschau noch lädt** ([E-249](Intern/BEFUNDE.md#e-249)): Behebung in fünf Schichten über `summary.cpp`, `TocFrame.cpp`, `TridentView.cpp` und `msgdoc.cpp`, jede Schicht mit eigenen `E-249:`-Protokollzeilen. Gregors vier Test-Sitzungen (22:51, 23:27, 23:42, 00:06) ohne Absturz und ohne neuen `Exception.log`; der gezielte Filter/Move-Burst-Messlauf steht noch aus.
+* **Kein Absturz mehr beim Schließen des Nachrichtsfensters** ([E-250](Intern/BEFUNDE.md#e-250); Nachtrag bei [E-137](Intern/BEFUNDE.md#e-137)): ein Strg+W brach mit einer Zugriffverletzung ab, die in `mshtml.dll` lag — die `DestroyWindow`-Kaskade hatte das `Internet Explorer_Server`-Fenster getötet, bevor der Trident-View das Dokument schloss. Jetzt schließen `CMessageFrame::OnClose` und `CTocFrame::OnClose` den OLE-Abbau kontrolliert vor der Kaskade (Spurmarken `E-301`/`E-302`), in sechs Dateien: `TridentView.h`/`TridentView.cpp`, `SITE.CPP`, `msgframe.h`/`msgframe.cpp`, `TocFrame.cpp`. Von Gregor an vier Sitzungen bestätigt, alle enden sauber.
+* **Zusätzliche Crash-Guards** gegen NULL- und tote Zeiger in `msgdoc.cpp`, `fileutil.cpp` und `TocFrame.cpp`: beobachtet wurden `EXCEPTION_ACCESS_VIOLATION` in `strlen()` und in MFC mit `FaultAddr=0`, beide über `CopyAttachmentFile` erreichbar; die Eingabe wird jetzt geprüft, bevor sie verwendet wird (`IsValidAttachmentFilename`).
+* **Die Kopfzeilen der Nachrichtenansicht sind wieder sichtbar** ([E-251](Intern/BEFUNDE.md#e-251)): brachte die angezeigte Mail ein zweites `<body>` mit `line-height:0` (z. B. die GMX-Sicherheitsmail), kollabierten die Kopfzeilen auf Höhe null. Behebt in `EudoraRes.rc` (`line-height:normal` in `SPAN.EUDORAHEADER` und der Vorschauleiste) und mit einer `read.css` (540 Bytes) im Datenordner, die jetzt `tools/paket-bauen.ps1` automatisch ins Paket kopiert ([BAUEN](Doku/BAUEN.md)). Verifiziert am 29.12.2026 (09:24–09:25). Offen bleibt, warum `GetIniString(10087)` zur Laufzeit leer liefert, obwohl die Ressource intakt ist — `read.css` umgeht das.
+* **Ein Empfangsbestätigungs-Knopf im Verfassen-Fenster** ([FUNKTIONEN](Doku/FUNKTIONEN.md)): bleibt gedrückt, bis er wieder losgelassen wird, und gibt der Mail das Kopfzeilenfeld `Disposition-Notification-To` mit der eigenen Absenderadresse mit. Am 28.12.2026 bestätigt: die Bestätigung wurde zugestellt (22:51). Dazu der neue INI-Schlüssel `MDNSendAddress=1` unter `[Settings]` ([EINSTELLUNGEN](Intern/EINSTELLUNGEN.md)) — ohne ihn wies GMX die Zustellung mit 550 zurück (`MAIL FROM:<>` ohne Adresse).
+* **Protokollmarker der neuen Funktion** (`E-180`/`E-181`/`E-182`): `E-180` loggt bei jedem UI-Update und brachte in einer Session ein 1,3-MB-Protokoll; behalten oder entfernen ist eine offene Entscheidung.
 
 ## 7.2.2.138 — Release (20.11.2026): Sanduhr bei Druckvorschau (E-240), Release-ZIP aus frischem Klon (E-248); von Gregor bestätigt.
 
@@ -6432,116 +6443,3 @@ verhedderte sich in einer Endlosrekursion.
 Erstes Paket überhaupt. Die Dateinamen `…-lauffaehig.zip` von 1.0.1 und 1.0.2
 behaupten mehr, als die Fassungen konnten; sie bleiben stehen, weil die Pakete
 unter diesen Namen samt Prüfsumme veröffentlicht sind.
-
----
-
-## Wo man weitermachen kann
-
-Die offenen Enden mit Fundstelle — für jemanden, der das Repo frisch klont.
-**Stand 09.09.2026.**
-
-### 1. Erledigt: das Verfassen-Fenster ist da
-
-**Kriterium 5 und 6 sind erfüllt** — von Gregor am 07.09.2026 bestätigt:
-*„mail können jetzt abgeschickt werden."* und *„weiterleitung funktioniert
-übrigens."* Sein Bildschirmfoto zeigt *Out* 10:01 und die Antwort in *In*
-10:02. Behoben sind [E-31](Intern/BEFUNDE.md#e-31), [E-34](Intern/BEFUNDE.md#e-34), [E-35](Intern/BEFUNDE.md#e-35) und [E-36](Intern/BEFUNDE.md#e-36).
-
-**So misst man es nach**, ohne dass jemand danebensitzt:
-
-```
-powershell -ExecutionPolicy Bypass -File tools\strg-n-pruefen.ps1 -Verzeichnis <Paket>
-```
-
-Das Werkzeug startet Eudora, klickt Meldungen weg, schickt Strg-N und sagt, ob
-das Fenster aufgeht. Für das Protokoll braucht es `LogLevel=32896` unter
-`[Debug]` in der `Eudora.ini` — `PutDebugLog` prüft die Maske und kehrt
-sonst sofort zurück (`QCUtils/src/debug.cpp:140`).
-
-**Unter dem Debugger**, 32-Bit-PowerShell:
-
-```
-C:\Windows\SysWOW64\WindowsPowerShell\v1.0\powershell.exe -ExecutionPolicy Bypass -File tools\stapel-untersuchen.ps1 -Exe <Paket>\Eudora.exe -Argumente "<Mailverzeichnis>"
-```
-
-Eudora lässt sich dabei von außen steuern, ohne dass jemand klicken muss:
-Meldungsfenster mit `WM_COMMAND`/`IDOK` schließen, dann `WM_COMMAND` mit
-`ID_MESSAGE_NEWMESSAGE` (32797) an die Fensterklasse `EudoraMainWindow`.
-
-**Der Schlussstein wäre ein Neubau von `Paige32.dll` mit VS2022** — dann kann
-keine Kopfdatei mehr von der Binärdatei abweichen, und genau diese Abweichung
-war [E-31](Intern/BEFUNDE.md#e-31). `Eudora71/PaigeDLL` enthält **doch** Quellen: `PGSOURCE` mit 37
-`.C`-Dateien, dazu `PAIGE32/Paige32.vcproj` und die alten Makefiles. Bis zum
-06.09.2026 stand an dieser Stelle das Gegenteil, und das hat die Suche nach
-[E-31](Intern/BEFUNDE.md#e-31) unnötig lange aufgehalten. Der Rekursionszyklus ist dort nachzulesen
-(`PGDEFSTL.C:1640`).
-
-**Noch nicht versucht:** Page Heap (`gflags /p /enable Eudora.exe /full`, als
-Administrator).
-
-### 2. Erledigt: Kriterium 7 — Eudora beendet sich sauber
-
-**Von Gregor am 08.09.2026 an Paket 1.0.22 bestätigt:** *„schließen klappt
-jetzt."* Alle drei Wege beenden — *File → Exit*, **Alt-F4** und das **Kreuz**.
-Behoben durch [**E-40**](Intern/BEFUNDE.md#e-40), [**E-41**](Intern/BEFUNDE.md#e-41) und [**E-42**](Intern/BEFUNDE.md#e-42), ergänzt um [**E-45**](Intern/BEFUNDE.md#e-45). Der Weg
-dorthin steht in [Befunde/BEENDEN.md](Befunde/BEENDEN.md), das Review in
-[Befunde/PRUEFER-5.md](Befunde/PRUEFER-5.md), die Schranke ist
-`tools/pruefe-beenden.pl` (elf eingefasste Aufräumschritte; der zwölfte,
-`QCWorkbook::OnClose`, darf ausdrücklich **nicht** durch `AUFRAEUMEN` laufen).
-**Nicht wieder von vorn aufrollen.**
-
-### 3. Erledigt: Kriterium 8 — die offenen Fenster als Registerkarten
-
-**Von Gregor am 09.09.2026 an Paket 1.0.25 bestätigt:** der Klick auf eine
-Karte holt das Fenster nach vorn, die Beschriftungen stimmen mit dem Menü
-*Window*. Die Leiste war nicht abwesend, sondern **abgeschaltet** — Eudoras
-Code liegt vollständig in `workbook.cpp`, der Einschalter in `mainfrm.cpp`, die
-INI-Vorgabe `ShowMDITaskbar\n1` in `EudoraRes.rc`. Es fehlten vier Anschlüsse
-in der Ersatzschicht `OTShim` ([**E-48**](Intern/BEFUNDE.md#e-48), umgesetzt in 7.2.0.25). Drei Mängel,
-die Gregor dabei gemeldet hat, sind als [**E-50**](Intern/BEFUNDE.md#e-50) in 7.2.0.26 behoben und
-**noch nicht** von ihm beurteilt.
-
-### 4. Die Meldung „Encountered an improper argument"
-
-MFCs Text für `CInvalidArgException`, kommt also aus MFC, nicht aus Eudora.
-Zwei Quellen sind bekannt und behoben: `QCChildToolBar::GetButton` mit Index
-minus eins ([**E-16**](Intern/BEFUNDE.md#e-16)) und dieselbe Funktion mit einem Index innerhalb der
-gemeldeten Anzahl ([**E-34**](Intern/BEFUNDE.md#e-34), abgefangen).
-
-**Die Ursache dahinter ist seit 7.2.0.24 gefunden und behoben: [E-43](Intern/BEFUNDE.md#e-43).**
-`SECControlBar` war **zweimal definiert** — `OT501/Include/sbarcore.h`
-(Original) und `OTShim/OTShim.h` (Ersatz, mit einem Feld mehr) —, und deshalb
-lasen zwei Übersetzungseinheiten dasselbe Feld acht Byte auseinander. Genau
-das war die Antwort auf die Frage, warum `GetBtnCount()` und `m_btns.GetSize()`
-verschiedene Werte melden, obwohl das eine wörtlich das andere zurückgibt.
-Gemessen vorher `GetBtnCount=24/24 m_btns.GetSize=0/0`, nachher `24/24` gegen
-`24/24`.
-
-**Was bleibt:** die Meldung beim **Anzeigen** mancher Nachrichten ist damit
-**neu zu messen** — gut möglich, dass sie mit verschwunden ist. Reproduzierbar
-war sie über *Find Messages* mit einem Treffer. **Erst messen, dann suchen.**
-Sie war damals der einzige Grund, warum Kriterium 2 und Kriterium 4 nicht *erfüllt*
-hießen; heute: [ZIEL.md](ZIEL.md).
-
-### 5. Die Altlast, die niemand bauen kann
-
-- **`EuMemMgr.dll`** ist gar kein Projekt der Projektmappe — eine vorgebaute
-  Binärdatei von 2005 (Version 7.0.0.9). Ausgerechnet sie löst den Aufrufstapel
-  im Absturzbericht auf. Sie holt `malloc`/`free` aus `MSVCR71`, hat damit eine
-  **eigene Halde** neben der UCRT von `Eudora.exe`, und Speicher, der über diese
-  Grenze gereicht wird, ergibt `0xC0000374`. Für `Paige32.dll` gilt dasselbe —
-  dort liegen aber Quellen vor (siehe 1.)
-
-### 6. Was beim Mitarbeiten hilft
-
-- `AGENTEN.md` — wie parallele Arbeit koordiniert wird, aus fünf gemessenen
-  Kollisionen
-- `Arbeitsweise/` — die Lehren aus diesem Projekt, eine Datei je Lehre
-- `tools/pruefe-bytes.pl` — die Quellen sind Latin-1 mit gemischten
-  Zeilenenden; ein Werkzeug, das das zerstört, fällt erst Wochen später auf
-- `tools/paket-pruefen.ps1` — prüft ein Paket über die PE-Importtabellen gegen
-  Kriterium 0 und wertet einen Treffer in `SysWOW64` ausdrücklich **nicht** als
-  erfüllt
-- `tools/bauen.ps1` — baut und meldet Erfolg nur, wenn vier unabhängige
-  Prüfungen zustimmen. MSBuild kann 0 zurückgeben und trotzdem nichts gebaut
-  haben
