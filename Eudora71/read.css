@@ -1,0 +1,7 @@
+<HTML><HEAD><STYLE>
+BODY {font-family="%s"}
+TT {font-family="%s"}
+BLOCKQUOTE.CITE {padding-left:0.5em; margin-left:0; margin-right:0; margin-top:0; margin-bottom:0; border-left:"solid %s";}
+SPAN.EUDORAHEADER {color:black; background-color:white; color:windowtext; background-color:window; line-height:normal; /* Fix (28.12.2026): explizites line-height - ein zweiter, in der Mail eingebetteter <body>-Tag bringt line-height:0 in den Body der Anzeigedatei; ohne eigene Angabe waere die Kopfzeile unsichtbar */}
+</STYLE></HEAD>
+<BODY>

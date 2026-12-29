@@ -268,6 +268,8 @@ verschweigt, nimmt ihm diese Entscheidung ab.
 | `20261228_fix_view` | 28.12.2026 | fix view problem |
 | `20261228_fix_button` | 28.12.2026 | fix button problem |
 | `20261228f_fix_crash` | 28.12.2026 | fix new crash |
+| `20261228g_fix_crash` | 28.12.2026 | fix new crash |
+
 
 
 ## Nicht abgestimmt gewesen — der Anlass für diese Datei
