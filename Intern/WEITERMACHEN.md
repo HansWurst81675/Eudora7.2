@@ -2,9 +2,12 @@
 
 **Stand 29.12.2026.**
 
-- **Veröffentlicht zuletzt:** [`v7.2.2.136`](https://github.com/HansWurst81675/Eudora7.2/releases/tag/v7.2.2.136)
-  (06.11.2026, Latest): [E-239](BEFUNDE.md#e-239) und [E-169](BEFUNDE.md#e-169),
-  Prüfstandslauf 110/110, Gregors Test bestanden.
+- **Veröffentlicht zuletzt:** [`v7.2.2.138`](https://github.com/HansWurst81675/Eudora7.2/releases/tag/v7.2.2.138)
+  (20.11.2026): [E-240](BEFUNDE.md#e-240) und [E-248](BEFUNDE.md#e-248),
+  Testlauf vom 20.11.2026 bestanden.
+- **Aktuelle Fassung 7.2.2.139:** Marke `v7.2.2.139` gesetzt am 29.12.2026 (Zweig
+  `20261228g_fix_crash`); Release in Arbeit — das Release-Paket wird nach dem
+  Test an 7.2.2.139 geschnürt ([PAKETE](../Releases/PAKETE.md), Abschnitt 7.2.2.139).
 - **Bauten 20261229a/b vom 29.12.2026** (Zweig `20261228g_fix_crash`), von Gregor getestet und bestätigt:
   - Crash-Guards in `msgdoc.cpp`, `fileutil.cpp`, `TocFrame.cpp` — kein Absturz mehr.
   - V2-Crash-Fix (6 Dateien): Mshtml/OLE-Abbau bei Strg+W behoben, kontrollierter OLE-Abbau
@@ -102,6 +105,7 @@ der letzten Spalte und ausführlich in [BEFUNDE.md](BEFUNDE.md).
 
 | Kennung | worum es geht | zuletzt gemessen | was noch fehlt |
 |---|---|---|---|
+| **[E-252](BEFUNDE.md#e-252)** | Vendor-HTML-Mail (DigiKey) kommt zerlesen an — mit UTF8ISO.dll (alt Zeichensatz-Plugin v… | **nie gemessen** | die rohe `.eml` (DigiKey-Mail wie empfangen) und Daves exakte Fassung anfordern, dann `Testdaten/e252-*.eml` anlegen und offline reproduzieren — Ver… |
 | **[E-248](BEFUNDE.md#e-248)** | Aus einem frischen Klon lässt sich kein Release-ZIP schnüren — tools/paket-bauen.ps1 b… | 07.11.2026 an 7.2.2.137 | der Bau schreibt die fünf versionierten MIDL-Ausgaben `EudoraExe_i.c`, `EudoraExe_p.c`, `GoogleDesktopSearchAPI_i.c`, `GoogleDesktopSearchAPI_p.c`, `… |
 | **[E-247](BEFUNDE.md#e-247)** | Ein & im Betreff oder in der Absenderadresse wird in der gedruckten Kopf- bzw. Fußzeile a… | **nie gemessen** | am Prüfstand mit einem Betreff wie *„Tom & Jerry &u“* nachmessen — die Vorschau muss den Betreff wörtlich zeigen, keinen Pfad. **Stufe: unkrit… |
 | **[E-245](BEFUNDE.md#e-245)** | Die Namensschranke pruefe-namen-gestaget.pl sieht drei Wege nicht — einen Namen im Datei… | **nie gemessen** | Dateinamen (`git diff --cached --name-only`) und Commit-Nachricht (`commit-msg`-Haken bzw. `git log --format=%B` im pre-push) mitprüfen; Binärdateie… |

@@ -28,6 +28,7 @@ unten in diesem Dokument unter der jeweiligen Fassung.
 
 | Kennung | worum es geht | zuletzt gemessen | was noch fehlt |
 |---|---|---|---|
+| **[E-252](Intern/BEFUNDE.md#e-252)** | Vendor-HTML-Mail (DigiKey) kommt zerlesen an — mit UTF8ISO.dll (alt Zeichensatz-Plugin v… | **nie gemessen** | die rohe `.eml` (DigiKey-Mail wie empfangen) und Daves exakte Fassung anfordern, dann `Testdaten/e252-*.eml` anlegen und offline reproduzieren — Ver… |
 | **[E-248](Intern/BEFUNDE.md#e-248)** | Aus einem frischen Klon lässt sich kein Release-ZIP schnüren — tools/paket-bauen.ps1 b… | 07.11.2026 an 7.2.2.137 | der Bau schreibt die fünf versionierten MIDL-Ausgaben `EudoraExe_i.c`, `EudoraExe_p.c`, `GoogleDesktopSearchAPI_i.c`, `GoogleDesktopSearchAPI_p.c`, `… |
 | **[E-247](Intern/BEFUNDE.md#e-247)** | Ein & im Betreff oder in der Absenderadresse wird in der gedruckten Kopf- bzw. Fußzeile a… | **nie gemessen** | am Prüfstand mit einem Betreff wie *„Tom & Jerry &u“* nachmessen — die Vorschau muss den Betreff wörtlich zeigen, keinen Pfad. **Stufe: unkrit… |
 | **[E-245](Intern/BEFUNDE.md#e-245)** | Die Namensschranke pruefe-namen-gestaget.pl sieht drei Wege nicht — einen Namen im Datei… | **nie gemessen** | Dateinamen (`git diff --cached --name-only`) und Commit-Nachricht (`commit-msg`-Haken bzw. `git log --format=%B` im pre-push) mitprüfen; Binärdateie… |

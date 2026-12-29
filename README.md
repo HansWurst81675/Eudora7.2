@@ -18,8 +18,7 @@ Eudora war von 1988 bis 2006 einer der meistbenutzten Mailclients überhaupt. 20
 
 ## Update-Infos
 
-**Aktuelles Release: [`v7.2.2.136`](https://github.com/HansWurst81675/Eudora7.2/releases/latest)** vom 06.11.2026.
-Neuere Testpakete (7.2.2.137, 7.2.2.138) sind gebaut, aber **nicht veröffentlicht**.
+**Aktuelle Fassung:** `v7.2.2.139` (29.12.2026) — Release in Arbeit: Marke gesetzt, das Release-Paket wird nach dem Test an 7.2.2.139 geschnürt ([PAKETE](Releases/PAKETE.md)).
 
 ### Versionsübersicht (neueste zuerst)
 
