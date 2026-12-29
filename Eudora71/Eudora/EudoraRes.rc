@@ -8154,7 +8154,7 @@ BEGIN
     IDS_INI_MESSAGE_FONT_SIZE "MessageFontBaseSize\n1"
     IDS_INI_MESSAGE_FIXED_FONT "MessageFixedFont\nCourier New"
     IDS_INI_USE_BIDENT_ALWAYS "UseBidentAlways\n1"
-    IDS_INI_PVTABLE_START   "PreviewTableStart\n<table cellspacing=0 cellpadding=0 width=100%% bgcolor=%s text=%s>\r\n"
+    IDS_INI_PVTABLE_START   "PreviewTableStart\n<table cellspacing=0 cellpadding=0 width=100%% bgcolor=%s text=%s style=""line-height:normal">\r\n"
     IDS_INI_PVTABLE_ROW_START 
                             "PreviewTableRowStart\n<tr bgcolor=%s text=%s><td>\r\n"
     IDS_INI_PVTABLE_ROW_END "PreviewTableRowEnd\n</td></tr>\r\n"
