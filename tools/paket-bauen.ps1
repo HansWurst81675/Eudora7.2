@@ -742,6 +742,39 @@ if (Test-Path -LiteralPath $paketIni) {
   }
 }
 
+#
+# Header-Anzeige (29.12.2026): read.css = das Stylesheet der Anzeigedateien
+#
+# CTridentView::WriteTempFile (TridentView.cpp:1315-1341) oeffnet ZUERST
+# EudoraDir+"read.css" und nimmt den Inhalt als Format-String (drei %s:
+# MessageFont, FixedFont, ExcerptBars); erst wenn die Datei fehlt, greift
+# der Rueckgriff auf GetIniString(10087) (INI bzw. Resource). Der Kommentar
+# im Code (Zeile 1358) sagt es aus: "a read.css in the Eudora directory
+# replaces that resource entirely" - das ist der von Eudora vorgesehene
+# Override-Weg, kein Workaround.
+#
+# WARUM ZWINGEND: Das Stylesheet traegt die SPAN.EUDORAHEADER-Regel mit
+# line-height:normal. Die GMX-Sicherheitsmail bringt ein zweites <body> mit
+# line-height:0 in den Body des Anzeigedokuments (E-86 loggt
+# BODY-Elemente=1, Hintergrund=#fdfefc); alles ohne eigenes line-height
+# kollabiert auf Hoehe null, die Kopfzeilen werden unsichtbar. Der
+# Rueckgriffsweg 10087 ist in diesem Build zur Laufzeit nicht verlaesslich
+# (Session 00:06: String 558 Z in der DLL, INI sauber, Block trotzdem leer;
+# 10083 ging ueber dasselbe GetIniString und lief) - read.css umgeht das
+# und ist der robuste Pfad.
+#
+# ZIELORT: EudoraDir ist zur Laufzeit das Mailverzeichnis (verifiziert am
+# 29.12.2026 im Test), NICHT der Ordner der EXE. Deshalb hier und nicht in
+# Schritt 0. Schritt 8 faehrt das Mailverzeichnis aus, die Datei ueberlebt
+# die Pruefung auf Debug-Laufzeit.
+#
+# Quelle: Eudora71\read.css, im Repository eingecheckt. Nimm() bricht ab,
+# wenn die Datei fehlt - das Stylesheet ist zwingend, nicht optional.
+
+Write-Host ''
+Write-Host 'read.css (Stylesheet der Anzeigedateien, EudoraDir = Mailverzeichnis)'
+Nimm (Join-Path $wurzel 'Eudora71\read.css') 'Mailverzeichnis\read.css'
+
 $liesmich = Join-Path $wurzel 'Releases\1.0.3\LIESMICH.txt'
 if (Test-Path -LiteralPath $liesmich) {
   Write-Host ''
