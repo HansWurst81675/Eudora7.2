@@ -2,55 +2,42 @@
 
 **Stand 29.12.2026.**
 
-- **Veröffentlicht zuletzt:**
-  [`v7.2.2.136`](https://github.com/HansWurst81675/Eudora7.2/releases/tag/v7.2.2.136)
-  (06.11.2026, Latest; ZIP byte-gleich mit Gregors getestetem Paket): [E-239](BEFUNDE.md#e-239)
-  (kein Absturz beim Beenden bei offenem Hinweis) und [E-169](BEFUNDE.md#e-169) (`PrintBackground`).
-  Voller Prüfstandslauf 110/110, Gregors Test bestanden ([Testplan](TESTPLAN.md#test-7-2-2-136)).
-- **Bauten 20261229a/b vom 29.12.2026** (Zweig `20261228g_fix_crash`), von Gregor getestet
-  und bestätigt:
+- **Veröffentlicht zuletzt:** [`v7.2.2.136`](https://github.com/HansWurst81675/Eudora7.2/releases/tag/v7.2.2.136)
+  (06.11.2026, Latest): [E-239](BEFUNDE.md#e-239) und [E-169](BEFUNDE.md#e-169),
+  Prüfstandslauf 110/110, Gregors Test bestanden.
+- **Bauten 20261229a/b vom 29.12.2026** (Zweig `20261228g_fix_crash`), von Gregor getestet und bestätigt:
   - Crash-Guards in `msgdoc.cpp`, `fileutil.cpp`, `TocFrame.cpp` — kein Absturz mehr.
-  - V2-Crash-Fix (6 Dateien): die Zugriffverletzung im Mshtml/OLE-Abbau, wenn das
-    Nachrichtsfenster mit Strg+W geschlossen wird, ist behoben — kontrollierter OLE-Abbau
-    mit den Markerzeilen `E-301`/`E-302`; vier Test-Sitzungen (22:51, 23:27, 23:42, 00:06)
-    ohne Absturz und ohne neuen `Exception.log` ([E-137](BEFUNDE.md#e-137), Nachtrag).
-  - [E-249](BEFUNDE.md#e-249) (Preview-Nachladen nach Filter-Transfer): die
-    5-Schichten-Behebung ist in den Bauten; die vier Sitzungen ohne Absturz, der gezielte
-    Filter/Move-Burst-Messlauf steht noch aus.
-  - Header-Anzeige: beide rc-Fixes plus `read.css` verifiziert (29.12.2026: `eud1`–`eud4`,
-    `eud9` (PVTABLE), GMX-Mail in beiden Fenstern, `E-86`-Fixup-Zeile im Log).
-    Entscheidung: `read.css` **halten** (vendor-intendiertes Override in
-    `TridentView.cpp`); `tools/paket-bauen.ps1` kopiert sie seither automatisch nach
-    `Mailverzeichnis\` (hart, im Build 20261229b im ZIP verifiziert) — [BAUEN](../Doku/BAUEN.md).
-  - Receipt-Button im Verfassen-Fenster (Disposition-Notification-To, „bleibt gedrückt“) und
-    `MDNSendAddress=1` unter `[Settings]`: am 28.12.2026 ging die Empfangsbestätigung mit der
-    Kontoadresse als Absender hinaus, keine `550` — [FUNKTIONEN](../Doku/FUNKTIONEN.md),
+  - V2-Crash-Fix (6 Dateien): Mshtml/OLE-Abbau bei Strg+W behoben, kontrollierter OLE-Abbau
+    (`E-301`/`E-302`), vier Sitzungen (22:51, 23:27, 23:42, 00:06) ohne Absturz
+    ([E-250](BEFUNDE.md#e-250); [E-137](BEFUNDE.md#e-137), Nachtrag).
+  - [E-249](BEFUNDE.md#e-249) (Preview-Nachladen nach Filter-Transfer): 5-Schichten-Behebung in den
+    Bauten, Sitzungen ohne Absturz; gezielter Filter/Move-Burst-Messlauf steht noch aus.
+  - Header-Anzeige: beide rc-Fixes plus `read.css` verifiziert (`eud1`–`eud4`, `eud9` (PVTABLE),
+    GMX-Mail in beiden Fenstern) — [E-251](BEFUNDE.md#e-251). Entscheidung: `read.css` **halten**
+    (vendor-intendiertes Override); `tools/paket-bauen.ps1` kopiert sie nach
+    `Mailverzeichnis\` — [BAUEN](../Doku/BAUEN.md).
+  - Receipt-Button (Disposition-Notification-To, bleibt gedrückt) und `MDNSendAddress=1` unter
+    `[Settings]`: Empfangsbestätigung am 28.12.2026 ohne `550` — [FUNKTIONEN](../Doku/FUNKTIONEN.md),
     [EINSTELLUNGEN](EINSTELLUNGEN.md).
-- **Offene Entscheidungen (Gregor):** (a) Log-Marker `E-180`/`E-181`/`E-182` behalten oder
-  entfernen (E-180 loggt bei jedem UI-Update — 1,3-MB-Log beobachtet); (c) ein Rest in
-  `mainfrm.cpp` rund um das Schließen mit Strg+W ([E-137](BEFUNDE.md#e-137));
-  (d) 0xA0-Subject-Sanitize; optional: `read.css` eliminieren (zwei Diagnostik-Schritte
-  vorbereitet).
-- **Nächste Werkzeugaufgabe** ([LEKTOR-151](../Befunde/LEKTOR-151.md#l-151.1)):
-  `testlauf.ps1` vergleicht `Exception.log` vor und nach jedem Lauf; `pruefe-behoben-belegt.pl`
-  verlangt auch bei „überholt“ ein Ziel ([L-152.3](../Befunde/LEKTOR-152.md#l-152.3)).
-- **Offen für Gregor:** eigene Anzeige mit dem Suchverhalten aus [E-193](BEFUNDE.md#e-193)
-  (Vorschlag: später).
+- **Offene Entscheidungen (Gregor):** (a) `E-180`/`E-181`/`E-182` behalten oder entfernen
+  (E-180 loggt bei jedem UI-Update — 1,3-MB-Log); (c) Rest in `mainfrm.cpp` rund um Strg+W
+  ([E-137](BEFUNDE.md#e-137)); (d) 0xA0-Subject-Sanitize; optional: `read.css` eliminieren.
+- **Nächste Werkzeugaufgabe** ([LEKTOR-151](../Befunde/LEKTOR-151.md#l-151.1)): `testlauf.ps1`
+  vergleicht `Exception.log` vor/nach jedem Lauf; `pruefe-behoben-belegt.pl` verlangt auch
+  bei „überholt“ ein Ziel ([L-152.3](../Befunde/LEKTOR-152.md#l-152.3)).
+- **Offen für Gregor:** eigene Anzeige mit dem Suchverhalten aus [E-193](BEFUNDE.md#e-193) (später).
 - Ältere Stände: [Frühere Stände](#fruehere-staende) am Ende dieser Datei.
 
 `main` ist gesperrt und wird nur von Gregor per Merge bewegt; jeder Agent arbeitet in seinem
 eigenen Arbeitsbaum und Zweig (siehe [AGENTEN.md](AGENTEN.md)). Ziel und Kriterien:
 [ZIEL.md](../ZIEL.md). Fassungsgeschichte: [CHANGELOG.md](../CHANGELOG.md).
 
-**Was bisher geschah:** [WEITERMACHEN-bis-7.2.0.md](WEITERMACHEN-bis-7.2.0.md)
-— alle Stand-Blöcke, die Paketgeschichte und die alten Pläne bis zum Release
-7.2.1.128, zum Nachschlagen. Dort wird nichts mehr fortgeschrieben.
+**Was bisher geschah:** [WEITERMACHEN-bis-7.2.0.md](WEITERMACHEN-bis-7.2.0.md) — alle
+Stand-Blöcke, die Paketgeschichte und die alten Pläne bis zum Release 7.2.1.128.
 
-**Was zu tun ist, steht an genau einer Stelle:** in der Liste
-[Nach dem Release 7.2.1](#nach-dem-release) darunter. [AUFGABEN.md](AUFGABEN.md)
-ist seit dem 30.10.2026 nur noch zum Nachschlagen. Eine Aufgabe „nach dem
-Release“ oder „nach 7.2.1“ an anderer Stelle dieser Datei oder in AUFGABEN.md
-weist der Commit-Haken ab (`tools/pruefe-nach-dem-release.pl`).
+**Was zu tun ist, steht an genau einer Stelle:** in der Liste [Nach dem Release 7.2.1](#nach-dem-release)
+darunter. [AUFGABEN.md](AUFGABEN.md) ist seit dem 30.10.2026 nur noch zum Nachschlagen;
+eine Aufgabe „nach dem Release“ an anderer Stelle weist der Haken ab.
 
 ## <a id="nach-dem-release"></a>Nach dem Release 7.2.1
 
