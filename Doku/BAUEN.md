@@ -305,6 +305,14 @@ Worauf man achtet:
   ein Sternchen. Vor dem nächsten Bau zurücksetzen:
   `git checkout -- Eudora71/Eudora/EudoraExe_i.c Eudora71/Eudora/EudoraExe_p.c Eudora71/Eudora/GoogleDesktopSearchAPI_i.c Eudora71/Eudora/GoogleDesktopSearchAPI_p.c Eudora71/Eudora/dlldata.c`
   (noch offen in [E-248](../Intern/BEFUNDE.md#e-248)).
+* **`read.css` kommt automatisch ins Paket.** `paket-bauen.ps1` kopiert
+  (seit 29.12.2026, +33 Zeilen) nach dem `Mailverzeichnis\Eudora.ini`-Schritt
+  `Eudora71\read.css` nach `Mailverzeichnis\read.css`. Der Schritt ist hart:
+  fehlt die Quelle, bricht der Bau ab, denn das Stylesheet der
+  Nachrichtenansicht ist zwingend (eine `read.css` im Eudora-Verzeichnis
+  ersetzt das eingebaut Stylesheet vollständig, [EINSTELLUNGEN.md](../Intern/EINSTELLUNGEN.md)).
+  Manuelles Kopieren entfällt damit; verifiziert im Build 20261229b
+  (`Mailverzeichnis/read.css` im ZIP, 540 Bytes).
 
 **4. Testen.** Das Paket mit `Eudora starten.cmd` und einem eigenen
 Mailverzeichnis starten ([Den eigenen Bau starten](#den-eigenen-bau-starten));

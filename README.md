@@ -25,6 +25,7 @@ Neuere Testpakete (7.2.2.137, 7.2.2.138) sind gebaut, aber **nicht veröffentlic
 
 | Fassung | Art | Datum | Inhalt |
 |---|---|---|---|
+| **7.2.2.139** | **Release, in Arbeit** | 29.12.2026 | V2-Crash-Fix: Strg+W schließt das Nachrichtsfenster ohne Absturz ([E-250](Intern/BEFUNDE.md#e-250), bekannter Rest [E-137](Intern/BEFUNDE.md#e-137)); Header-Anzeige mit `read.css` und korrigiertem rc ([E-251](Intern/BEFUNDE.md#e-251)); Preview-Nachladen nach Filter-Transfer ([E-249](Intern/BEFUNDE.md#e-249)) |
 | **7.2.2.138** | **Release** | 12.11.2026 | Sanduhr bei der ersten Druckvorschau ([E-240](Intern/BEFUNDE.md#e-240)); eigenes Release-ZIP aus frischem Klon baubar ([E-248](Intern/BEFUNDE.md#e-248)) |
 | **7.2.2.137** | Testpaket, nicht veröffentlicht | — | Behebung der Druckvorschau für [E-242](Intern/BEFUNDE.md#e-242) gebaut (Befund noch offen: Pfad der Zwischendatei); Druck über *Microsoft Print to PDF* von Gregor bestanden |
 | **7.2.2.136** | **Release** | 06.11.2026 | Kein Absturz mehr beim Beenden bei offenem Hinweis ([E-239](Intern/BEFUNDE.md#e-239)); `PrintBackground` für die Druckvorschau ([E-169](Intern/BEFUNDE.md#e-169)); „Remember password“ wirkt beim ersten Mal ([E-223](Intern/BEFUNDE.md#e-223)); Anhangsymbol bei S/MIME-signierten Mails ([E-222](Intern/BEFUNDE.md#e-222)). Voller Prüfstandslauf 110/110 am Bau `2a8fd4d7`, Unit-Tests 428/428, von Gregor getestet und freigegeben |

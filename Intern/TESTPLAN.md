@@ -1,6 +1,37 @@
 # Testplan für Gregor
 
-**Stand:** Quellstand 7.2.2.138 (Testpaket, Stand 20.11.2026, Test unten); davor Quellstand 7.2.2.137 (Testpaket, von Gregor am 07.11.2026 getestet, Schritt 4 nicht bestanden); davor Quellstand 7.2.2.136 (Release `v7.2.2.136`, veröffentlicht am 06.11.2026; geschnürt am 05.11.2026, voller Prüfstandslauf am 06.11.2026 110/110 grün, von Gregor am 06.11.2026 getestet und freigegeben — *„ja zum release“*, Ergebnis unter dem Test; Stand 06.11.2026; davor 7.2.2.135: Testpaket, geschnürt am 05.11.2026, nicht veröffentlicht; davor 7.2.2.134: Testpaket, geschnürt am 05.11.2026, nicht veröffentlicht; davor 7.2.2.133: Release `v7.2.2.133`, geschnürt am 04.11.2026, von Gregor am 04.11.2026 getestet, veröffentlicht am 05.11.2026; davor 7.2.2.132: Release `v7.2.2.132`, veröffentlicht am 03.11.2026, die erste Fassung der Reihe 7.2.2; `VERSION` gleich; geschnürt am 03.11.2026, liegt neben Gregors letztem Testverzeichnis, ZIP daneben; davor 7.2.1.131, Release `v7.2.1.131`, veröffentlicht am 02.11.2026), Stand 06.11.2026 (zuletzt getestet am 06.11.2026 7.2.2.136: Schritte 1, 2, 3, 5 und 6 bestanden, als `v7.2.2.136` veröffentlicht; davor am 05.11.2026 7.2.2.135: alle vier Schritte bestanden, nicht veröffentlicht (Gregor 05.11.2026: nur solide, getestete Bauten auf GitHub); davor am 04.11.2026 7.2.2.133, danach als `v7.2.2.133` veröffentlicht; davor 04.11.2026: auch eine Fassung nur mit Fehlerbehebungen trägt künftig 7.2.2.N, [Entscheidung 26](WEITERMACHEN.md); davor 03.11.2026: E-170 aus Gregors Ergebnis-ZIP vom 02.11.2026 ausgewertet; zuletzt getestet am 03.11.2026 7.2.2.132: alle zwölf Schritte bestanden, danach als `v7.2.2.132` veröffentlicht; davor am 02.11.2026 7.2.1.131, damals Release-Kandidat: alle sieben Schritte bestanden, siehe unten, danach als `v7.2.1.131` veröffentlicht; davor am 01. und 02.11.2026 das Testpaket 7.2.1.130: E-140 an beiden Fenstern und E-143 im Filterteil bestätigt; davor am 31.10.2026 das Testpaket 7.2.1.129: E-139 bestanden, E-165 bestätigt; davor am 29.10.2026 das Release 7.2.1.128, E-166 bestanden)
+**Stand 29.12.2026:** Quellstand 7.2.2.139 (aus dem Sammelzweig `20261228g_fix_crash`; die Dezember-Bauten 20261229a/b vom 29.12.2026 trugen noch 7.2.2.138, Test unten); davor Quellstand 7.2.2.138 (Testpaket, Stand 20.11.2026, Test unten); davor Quellstand 7.2.2.137 (Testpaket, von Gregor am 07.11.2026 getestet, Schritt 4 nicht bestanden); davor Quellstand 7.2.2.136 (Release `v7.2.2.136`, veröffentlicht am 06.11.2026; geschnürt am 05.11.2026, voller Prüfstandslauf am 06.11.2026 110/110 grün, von Gregor am 06.11.2026 getestet und freigegeben — *„ja zum release“*, Ergebnis unter dem Test; Stand 06.11.2026; davor 7.2.2.135: Testpaket, geschnürt am 05.11.2026, nicht veröffentlicht; davor 7.2.2.134: Testpaket, geschnürt am 05.11.2026, nicht veröffentlicht; davor 7.2.2.133: Release `v7.2.2.133`, geschnürt am 04.11.2026, von Gregor am 04.11.2026 getestet, veröffentlicht am 05.11.2026; davor 7.2.2.132: Release `v7.2.2.132`, veröffentlicht am 03.11.2026, die erste Fassung der Reihe 7.2.2; `VERSION` gleich; geschnürt am 03.11.2026, liegt neben Gregors letztem Testverzeichnis, ZIP daneben; davor 7.2.1.131, Release `v7.2.1.131`, veröffentlicht am 02.11.2026), Stand 06.11.2026 (zuletzt getestet am 06.11.2026 7.2.2.136: Schritte 1, 2, 3, 5 und 6 bestanden, als `v7.2.2.136` veröffentlicht; davor am 05.11.2026 7.2.2.135: alle vier Schritte bestanden, nicht veröffentlicht (Gregor 05.11.2026: nur solide, getestete Bauten auf GitHub); davor am 04.11.2026 7.2.2.133, danach als `v7.2.2.133` veröffentlicht; davor 04.11.2026: auch eine Fassung nur mit Fehlerbehebungen trägt künftig 7.2.2.N, [Entscheidung 26](WEITERMACHEN.md); davor 03.11.2026: E-170 aus Gregors Ergebnis-ZIP vom 02.11.2026 ausgewertet; zuletzt getestet am 03.11.2026 7.2.2.132: alle zwölf Schritte bestanden, danach als `v7.2.2.132` veröffentlicht; davor am 02.11.2026 7.2.1.131, damals Release-Kandidat: alle sieben Schritte bestanden, siehe unten, danach als `v7.2.1.131` veröffentlicht; davor am 01. und 02.11.2026 das Testpaket 7.2.1.130: E-140 an beiden Fenstern und E-143 im Filterteil bestätigt; davor am 31.10.2026 das Testpaket 7.2.1.129: E-139 bestanden, E-165 bestätigt; davor am 29.10.2026 das Release 7.2.1.128, E-166 bestanden)
+
+## <a id="test-7-2-2-139"></a>Dein Test an 7.2.2.139 — ca. 10 Minuten, an deinem echten System
+
+7.2.2.139 enthält alles aus 7.2.2.138, dazu die Behebung des
+Nachrichtenfenster-Absturzes beim Schließen ([E-250](BEFUNDE.md#e-250),
+Nachtrag bei [E-137](BEFUNDE.md#e-137)), die wieder sichtbaren Kopfzeilen der
+Nachrichtenansicht ([E-251](BEFUNDE.md#e-251)), die eingebauten Crash-Guards
+und die Behebung des IMAP-Vorschau-Absturzes ([E-249](BEFUNDE.md#e-249)),
+sowie den Empfangsbestätigungs-Knopf im Verfassen-Fenster
+([FUNKTIONEN](../Doku/FUNKTIONEN.md)). Alle Punkte wurden an deinen Bauten
+20261229a/b vom 29.12.2026 (dort noch mit der Nummer 7.2.2.138) bereits von
+dir bestätigt; dieser Durchgang prüft sie am gepackten Release. Bitte das
+Paket 7.2.2.139 nehmen, das wie die bisherigen Releases neben deinem letzten
+Testverzeichnis liegt: die `read.css` (540 Bytes) muss in deinem
+`Mailverzeichnis` liegen — sie kommt jetzt automatisch ins Paket
+([BAUEN](../Doku/BAUEN.md)).
+
+| # | Ort | Schritt | Bestanden, wenn … |
+|---|---|---|---|
+| 1 | lokal | Das Paket starten wie die bisherigen, mit deinem Mailverzeichnis. | die Titelzeile mit `Eudora 7.2.2.139+` beginnt. |
+| 2 | lokal | Im `Mailverzeichnis` nach der `read.css` schauen und im Explorer prüfen. | die Datei ist da und hat 540 Bytes. |
+| 3 | lokal | Eine Mail öffnen und das Nachrichtenfenster mit **Strg+W schließen — fünfmal hintereinander** ([E-250](BEFUNDE.md#e-250)). | kein Absturz, kein neues `Exception.log`; in der `eudora.log` zu jedem Schließen `E-301` und `E-302`, am Ende `Logging shutdown`. |
+| 4 | lokal | Die GMX-Sicherheitsmail (oder eine andere HTML-Mail mit eigener `<body>`-Formatierung) öffnen ([E-251](BEFUNDE.md#e-251)). | Absender, Betreff und Datum stehen sichtbar über dem Text. |
+| 5 | POP/IMAP | Mit geöffnetem IMAP-Ordnerfenster Mail abrufen, wenn ein Filter eine Mail verschoben oder gelöscht hat, während sie als Vorschau noch lädt ([E-249](BEFUNDE.md#e-249)). | kein Absturz, kein neues `Exception.log`; die `E-249:`-Protokollzeilen zeigen, welche Schicht gegriffen hat. |
+| 6 | lokal | Eine Mail an dich selbst verfassen: im Verfassen-Fenster den **Empfangsbestätigungs-Knopf** gedrückt halten und senden ([FUNKTIONEN](../Doku/FUNKTIONEN.md)). | der Knopf bleibt gedrückt, bis du ihn wieder loslässt; die gesendete Mail trägt das Kopfzeilenfeld `Disposition-Notification-To` mit deiner Absenderadresse; die Bestätigung wird zugestellt (kein 550-Abweis) — dafür muss `MDNSendAddress=1` unter `[Settings]` in der `Eudora.ini` stehen. |
+| 7 | lokal | Eudora beenden (*File → Exit*). | kein Fehlerdialog, sauberes Ende im Protokoll. |
+
+Bitte je Schritt *bestanden* oder *nicht bestanden* melden und die
+`eudora.log` mitschicken (`LogLevel=58527` wie bisher genügt): die Zeilen
+`E-180 …`/`E-181 …`/`E-182 …`, `E-249: …`, `E-301 …` und `E-302 …` zeigen,
+wann welche Behebung gegriffen hat.
 
 ## <a id="test-7-2-2-138"></a>Dein Test an 7.2.2.138 — ca. 5 Minuten, an deinem echten System
 

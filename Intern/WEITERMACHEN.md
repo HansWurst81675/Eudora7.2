@@ -1,46 +1,43 @@
 # Hier weitermachen
 
-**Stand 20.11.2026.**
+**Stand 29.12.2026.**
 
-- **Veröffentlicht zuletzt:**
-  [`v7.2.2.136`](https://github.com/HansWurst81675/Eudora7.2/releases/tag/v7.2.2.136)
-  (06.11.2026, Latest; ZIP byte-gleich mit Gregors getestetem Paket): [E-239](BEFUNDE.md#e-239)
-  (kein Absturz beim Beenden bei offenem Hinweis) und [E-169](BEFUNDE.md#e-169) (`PrintBackground`).
-  Voller Prüfstandslauf 110/110, Gregors Test bestanden ([Testplan](TESTPLAN.md#test-7-2-2-136)).
-- **Gemergt am 06.11.2026:** #228 (`paket_7_2_2_136`, Release-Stand 7.2.2.136),
-  #229 (`e151_pruefstand_klon` – Prüfstand nach einem frischen `git clone`
-  ([E-151](BEFUNDE.md#e-151)), Schutz echter Eudora-Ordner durch die Marke
-  ([E-243](BEFUNDE.md#e-243), Entscheidung 39), neue Schranken
-  `pruefe-namen-gestaget.pl` und `haken-backslash.pl`), #230
-  (`ranjit_bereinigt_teil1`, Datenschutz Teil 1), #231 (`ranjit_bereinigt_teil2`, Datenschutz Teil 2).
-- **In Arbeit: Testpaket 7.2.2.138** (geschnürt, von Gregor getestet: Vorschau schnell da, Sanduhr und zweiter Klick nicht prüfbar; davor 7.2.2.137 getestet, Schritt 4 Sanduhr nicht bestanden) auf dem Sammelzweig `paket_7_2_2_137` (= `main` + `e71_filterbericht` + `e242_e240_druckvorschau`,
-  [Entscheidung 40](#entscheidungen)): [E-71](BEFUNDE.md#e-71) durch die Doku erledigt (Bericht ab Werk aus,
-  [FAQ 23](../Doku/FAQ.md#23-warum-ist-der-filterbericht-leer)), [E-242](BEFUNDE.md#e-242) Kopf-/Fußzeile in der Vorschau,
-  [E-240](BEFUNDE.md#e-240) Spurmarken und Sanduhr, [E-247](BEFUNDE.md#e-247) `&` im Betreff; [E-241](BEFUNDE.md#e-241) **nicht** dabei — seit 07.11.2026 geklärt: die Vorschau blättert mit Alt+Pfeil, durch die Doku erledigt (Zweig `e241_vorschau_tasten`).
-  LEKTOR-160 und PRÜFER-106 gelaufen (nichts hält auf); Nummer 137, am 07.11.2026 geschnürt, Test-ZIP liegt neben Gregors letztem Testverzeichnis ([Test](TESTPLAN.md#test-7-2-2-137)).
-- **Neue Schranke:** `tools/testplan-voraussetzungen.pl` (ein Testschritt nannte `Alert=1` nicht).
-- **Nächste Werkzeugaufgabe** ([LEKTOR-151](../Befunde/LEKTOR-151.md#l-151.1)):
-  `testlauf.ps1` vergleicht `Exception.log` vor und nach jedem Lauf; `pruefe-behoben-belegt.pl`
-  verlangt auch bei „überholt“ ein Ziel ([L-152.3](../Befunde/LEKTOR-152.md#l-152.3)).
-- **Offen für Gregor:** eigene Anzeige mit dem Suchverhalten aus [E-193](BEFUNDE.md#e-193)
-  (Vorschlag: später). Erledigt am 07.11.2026: Text von `v7.2.2.133` auf GitHub
-  nachgezogen (Gregor: *„ja, berichtige den text auf github“*; gleich der
-  Datei bis auf einen Zeilenumbruch am Ende; [LEKTOR-150](../Befunde/LEKTOR-150.md#l-150.3)).
+- **Veröffentlicht zuletzt:** [`v7.2.2.136`](https://github.com/HansWurst81675/Eudora7.2/releases/tag/v7.2.2.136)
+  (06.11.2026, Latest): [E-239](BEFUNDE.md#e-239) und [E-169](BEFUNDE.md#e-169),
+  Prüfstandslauf 110/110, Gregors Test bestanden.
+- **Bauten 20261229a/b vom 29.12.2026** (Zweig `20261228g_fix_crash`), von Gregor getestet und bestätigt:
+  - Crash-Guards in `msgdoc.cpp`, `fileutil.cpp`, `TocFrame.cpp` — kein Absturz mehr.
+  - V2-Crash-Fix (6 Dateien): Mshtml/OLE-Abbau bei Strg+W behoben, kontrollierter OLE-Abbau
+    (`E-301`/`E-302`), vier Sitzungen (22:51, 23:27, 23:42, 00:06) ohne Absturz
+    ([E-250](BEFUNDE.md#e-250); [E-137](BEFUNDE.md#e-137), Nachtrag).
+  - [E-249](BEFUNDE.md#e-249) (Preview-Nachladen nach Filter-Transfer): 5-Schichten-Behebung in den
+    Bauten, Sitzungen ohne Absturz; gezielter Filter/Move-Burst-Messlauf steht noch aus.
+  - Header-Anzeige: beide rc-Fixes plus `read.css` verifiziert (`eud1`–`eud4`, `eud9` (PVTABLE),
+    GMX-Mail in beiden Fenstern) — [E-251](BEFUNDE.md#e-251). Entscheidung: `read.css` **halten**
+    (vendor-intendiertes Override); `tools/paket-bauen.ps1` kopiert sie nach
+    `Mailverzeichnis\` — [BAUEN](../Doku/BAUEN.md).
+  - Receipt-Button (Disposition-Notification-To, bleibt gedrückt) und `MDNSendAddress=1` unter
+    `[Settings]`: Empfangsbestätigung am 28.12.2026 ohne `550` — [FUNKTIONEN](../Doku/FUNKTIONEN.md),
+    [EINSTELLUNGEN](EINSTELLUNGEN.md).
+- **Offene Entscheidungen (Gregor):** (a) `E-180`/`E-181`/`E-182` behalten oder entfernen
+  (E-180 loggt bei jedem UI-Update — 1,3-MB-Log); (c) Rest in `mainfrm.cpp` rund um Strg+W
+  ([E-137](BEFUNDE.md#e-137)); (d) 0xA0-Subject-Sanitize; optional: `read.css` eliminieren.
+- **Nächste Werkzeugaufgabe** ([LEKTOR-151](../Befunde/LEKTOR-151.md#l-151.1)): `testlauf.ps1`
+  vergleicht `Exception.log` vor/nach jedem Lauf; `pruefe-behoben-belegt.pl` verlangt auch
+  bei „überholt“ ein Ziel ([L-152.3](../Befunde/LEKTOR-152.md#l-152.3)).
+- **Offen für Gregor:** eigene Anzeige mit dem Suchverhalten aus [E-193](BEFUNDE.md#e-193) (später).
 - Ältere Stände: [Frühere Stände](#fruehere-staende) am Ende dieser Datei.
 
 `main` ist gesperrt und wird nur von Gregor per Merge bewegt; jeder Agent arbeitet in seinem
 eigenen Arbeitsbaum und Zweig (siehe [AGENTEN.md](AGENTEN.md)). Ziel und Kriterien:
 [ZIEL.md](../ZIEL.md). Fassungsgeschichte: [CHANGELOG.md](../CHANGELOG.md).
 
-**Was bisher geschah:** [WEITERMACHEN-bis-7.2.0.md](WEITERMACHEN-bis-7.2.0.md)
-— alle Stand-Blöcke, die Paketgeschichte und die alten Pläne bis zum Release
-7.2.1.128, zum Nachschlagen. Dort wird nichts mehr fortgeschrieben.
+**Was bisher geschah:** [WEITERMACHEN-bis-7.2.0.md](WEITERMACHEN-bis-7.2.0.md) — alle
+Stand-Blöcke, die Paketgeschichte und die alten Pläne bis zum Release 7.2.1.128.
 
-**Was zu tun ist, steht an genau einer Stelle:** in der Liste
-[Nach dem Release 7.2.1](#nach-dem-release) darunter. [AUFGABEN.md](AUFGABEN.md)
-ist seit dem 30.10.2026 nur noch zum Nachschlagen. Eine Aufgabe „nach dem
-Release“ oder „nach 7.2.1“ an anderer Stelle dieser Datei oder in AUFGABEN.md
-weist der Commit-Haken ab (`tools/pruefe-nach-dem-release.pl`).
+**Was zu tun ist, steht an genau einer Stelle:** in der Liste [Nach dem Release 7.2.1](#nach-dem-release)
+darunter. [AUFGABEN.md](AUFGABEN.md) ist seit dem 30.10.2026 nur noch zum Nachschlagen;
+eine Aufgabe „nach dem Release“ an anderer Stelle weist der Haken ab.
 
 ## <a id="nach-dem-release"></a>Nach dem Release 7.2.1
 
@@ -157,7 +154,7 @@ der letzten Spalte und ausführlich in [BEFUNDE.md](BEFUNDE.md).
 | **[S-6](BEFUNDE.md#s-6)** | Bereiche überlagern sich | 22.10.2026 an 7.2.0.121 (Quelltext) — **veraltet** | das Nachstellen — ob sich die Bereiche heute überhaupt noch überlagern, ist seit dem 30.08.2026 **nie geprüft** worden. Die beiden damals genannt… |
 | **[NP2-3](BEFUNDE.md#np2-3)** | BitBltTransparent meldet Erfolg, ohne gezeichnet zu haben | 22.10.2026 an 7.2.0.121 (Quelltext) — **veraltet** | die Behebung selbst — `CPaletteDC::BitBltTransparent` (`OTShim_Werkzeugleiste.cpp:239`) meldet unverändert Erfolg, ohne gezeichnet zu haben. Seit d… |
 | **[NP3-3](BEFUNDE.md#np3-3)** | Kommentar zu CreateFromBitmap zählt die Aufrufstellen falsch | 22.10.2026 an 7.2.0.121 (Quelltext) — **veraltet** | eine Zeile Text — der Kommentar in `OTShim_Bild.h:326-330` sagt weiterhin *„an drei von fünf Stellen"* und zählt die Aufrufstellen damit falsch.… |
-| **[S-3](BEFUNDE.md#s-3)** | erster Lauf durch Gregor: drei Beobachtungen | 05.11.2026 an 7.2.2.133 | allein S-3c (die beiden Laufzeitbibliotheken) — `MFC71.DLL` und `MSVCP71.dll` fehlen dauerhaft, damit fallen die Verzeichnisdienste aus (Protokoll `… |
+| **[S-3](BEFUNDE.md#s-3)** | erster Lauf durch Gregor: drei Beobachtungen | 05.11.2026 an 7.2.2.133 — **veraltet** | allein S-3c (die beiden Laufzeitbibliotheken) — `MFC71.DLL` und `MSVCP71.dll` fehlen dauerhaft, damit fallen die Verzeichnisdienste aus (Protokoll `… |
 | **[NP2-2](BEFUNDE.md#np2-2)** | SysColorChange() tut nicht, was daneben steht | 22.10.2026 an 7.2.0.121 (Quelltext) — **veraltet** | nur die Berichtigung des irreführenden Kommentars an `OTShim_Werkzeugleiste.cpp:326-328` (**nicht** an den drei Stellen, die hier bis zum 22.10.2026… |
 | **[NP3-2](BEFUNDE.md#np3-2)** | OnToolHitTest als int statt INT_PTR — x64-Sperre | 22.10.2026 an 7.2.0.121 (Quelltext) — **veraltet** | die Umstellung auf `INT_PTR` — `OnToolHitTest` ist an elf Stellen noch `int`: `OTShim_Reiter.cpp:1032`/`.h:570`, `OTShim_Werkzeugleiste.cpp:595`, `P… |
 | **[PR-2](BEFUNDE.md#pr-2)** | Nachprüfung des 31.08.: neun Punkte | **nie gemessen** | PR-2.2 bis PR-2.7 einzeln gegen den heutigen Stand prüfen und schließen oder als überholt kennzeichnen (Liste in [PRUEFBERICHT.md](PRUEFBERICHT.md)… |
@@ -305,10 +302,27 @@ null geänderte Dateien.
 
 ## <a id="fruehere-staende"></a>Frühere Stände
 
-Kurzfassung der Stand-Absätze, die bis zum 05.11.2026 oben standen. Einzelheiten stehen in
+Kurzfassung der Stand-Absätze, die bis zum 29.12.2026 oben standen. Einzelheiten stehen in
 den verlinkten Befunden, im [CHANGELOG](../CHANGELOG.md) und in
 [Releases/PAKETE.md](../Releases/PAKETE.md).
 
+- **29.12.2026:** Bauten 20261229a/b (Zweig `20261228g_fix_crash`) von Gregor bestätigt:
+  Crash-Guards, V2-Crash-Fix (Nachtrag zu [E-137](BEFUNDE.md#e-137), Marker
+  `E-301`/`E-302`), [E-249](BEFUNDE.md#e-249) gebaut (gezielter Messlauf ausstehend),
+  Header-Anzeige: beide rc-Fixes + `read.css` verifiziert (Entscheidung: `read.css` halten;
+  `paket-bauen.ps1` kopiert sie automatisch), Receipt-Button und `MDNSendAddress=1`
+  (28.12.2026, keine `550`).
+- **20.11.2026:** Stand vor dem Dezember: gemergt am 06.11.2026 #228
+  (`paket_7_2_2_136`, Release-Stand 7.2.2.136), #229 (`e151_pruefstand_klon` –
+  [E-151](BEFUNDE.md#e-151), Schutz echter Eudora-Ordner,
+  [E-243](BEFUNDE.md#e-243), Entscheidung 39), #230, #231 (Datenschutz Teil 1/2);
+  Testpaket 7.2.2.138 auf dem Sammelzweig `paket_7_2_2_137`
+  ([Entscheidung 40](#entscheidungen)): [E-71](BEFUNDE.md#e-71) (Bericht ab Werk aus,
+  [FAQ 23](../Doku/FAQ.md#23-warum-ist-der-filterbericht-leer)),
+  [E-242](BEFUNDE.md#e-242), [E-240](BEFUNDE.md#e-240), [E-247](BEFUNDE.md#e-247);
+  [E-241](BEFUNDE.md#e-241) nicht dabei — seit 07.11.2026 per Doku erledigt (Zweig
+  `e241_vorschau_tasten`); neue Schranke `tools/testplan-voraussetzungen.pl`; Text von
+  `v7.2.2.133` auf GitHub nachgezogen ([LEKTOR-150](../Befunde/LEKTOR-150.md#l-150.3)).
 - **05.11.2026 abends:** Testpaket 7.2.2.135 von Gregor getestet, nicht veröffentlicht
   (Entscheidung 34); Testpaket 7.2.2.136 geschnürt ([E-239](BEFUNDE.md#e-239),
   [E-169](BEFUNDE.md#e-169)); gemergt #225, #226, #227 (`doku_weitermachen_kopf`).
