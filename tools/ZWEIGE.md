@@ -270,7 +270,7 @@ verschweigt, nimmt ihm diese Entscheidung ab.
 | `20261228f_fix_crash` | 28.12.2026 | fix new crash |
 | `20261228g_fix_crash` | 28.12.2026 | fix new crash |
 | `20261229_update_doku` | 28.12.2026 | new version, update doku |
-
+| `e-252_befund` | 29.12.2026 | [E-252](../Intern/BEFUNDE.md#e-252): neuer befund |
 
 ## Nicht abgestimmt gewesen — der Anlass für diese Datei
 
