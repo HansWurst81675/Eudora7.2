@@ -54,3 +54,4 @@ auf die es sich stuetzt. Angelegt und gefuellt von
 | 2026-11-06 11:47:12 | v7.2.2.136 | Gregor am 06.11.2026: 'ja zum release' (nach seinem Test: Schritte 1,2,3,5,6 bestanden) und 'gut, dann release'; voller Pruefstandslauf 110/110 | veroeffentlicht |
 | 2026-11-20 11:45:59 | v7.2.2.138 | Testlauf vom 20.11.2026 PASSED | gh lieferte 1 |
 | 2026-11-20 11:52:58 | v7.2.2.138 | Testlauf vom 20.11.2026 PASSED | gh lieferte 2 |
+| 2026-12-29 | v7.2.2.139 | Marke gesetzt am 29.12.2026 (Zweig 20261228g_fix_crash); Freigabe steht aus, das Release-Paket wird nach dem Test an 7.2.2.139 geschnuert (PAKETE.md, Abschnitt 7.2.2.139) | in Arbeit, noch nicht veroeffentlicht |

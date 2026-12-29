@@ -14,7 +14,7 @@ Eudora habe ich weder gebaut noch gestartet und kein Fenster geöffnet. Keinen P
 
 Dazu kommt ein geringer Fund zur Beschreibung des Schalters (K2).
 
-**Kennungen:** keine neue vergeben. [E-251](../Intern/BEFUNDE.md#e-251) und E-252 bleiben frei. Ich empfehle, K1 und K2 bei [E-248](../Intern/BEFUNDE.md#e-248) fortzuschreiben.
+**Kennungen:** keine neue vergeben. [E-251](../Intern/BEFUNDE.md#e-251) und [E-252](../Intern/BEFUNDE.md#e-252) bleiben frei. Ich empfehle, K1 und K2 bei [E-248](../Intern/BEFUNDE.md#e-248) fortzuschreiben.
 
 | Fund | Was passiert | Schwere | Hält den PR auf? |
 |---|---|---|---|
