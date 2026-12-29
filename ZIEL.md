@@ -151,6 +151,13 @@ aufnehmen“*), auf den Vorschlag, neue Funktionen nicht in 7.2.1 zu nehmen:
   ([E-199](Intern/BEFUNDE.md#e-199)), Dateiname beim Speichern ([E-220](Intern/BEFUNDE.md#e-220)),
   gekürzter Betreff ([E-221](Intern/BEFUNDE.md#e-221)); Einzelheiten im
   [CHANGELOG](CHANGELOG.md) unter 7.2.2.133.
+* **In Arbeit für 7.2.2.139 (Release, Zweig `20261228g_fix_crash`):** alles
+  aus den Bauten 20261229a/b: V2-Crash-Fix — Mshtml/OLE-Abbau bei Strg+W
+  ([E-250](Intern/BEFUNDE.md#e-250), bekannter Rest
+  [E-137](Intern/BEFUNDE.md#e-137)), Header-Anzeige mit `read.css` und
+  korrigiertem rc ([E-251](Intern/BEFUNDE.md#e-251)), Preview-Nachladen nach
+  Filter-Transfer ([E-249](Intern/BEFUNDE.md#e-249)); Einzelheiten im
+  [CHANGELOG](CHANGELOG.md) unter 7.2.2.139.
 * **In Arbeit für 7.2.2.138 (Testpaket, Zweig `paket_7_2_2_137`):** alles
   aus 7.2.2.137, dazu die Sanduhr bis zur Druckvorschau
   ([E-240](Intern/BEFUNDE.md#e-240)) und ein eigenes Release-ZIP aus einem
